@@ -1,5 +1,6 @@
 const DEFAULT_VISIBILITY = "private";
 const editors = {};
+const assetManifest = window.ORCQUEST_ASSETS || { categories: [], assets: [] };
 
 const GRID_COLS = 40;
 const GRID_ROWS = 35;
@@ -54,6 +55,71 @@ function setEditorHtml(id, html) {
   if (editors[id]) {
     editors[id].root.innerHTML = html || "";
   }
+}
+
+function getToolboxCategories() {
+  return assetManifest.categories
+    .filter((category) => category.includeInToolbox)
+    .sort((a, b) => a.order - b.order);
+}
+
+function getAssetsForCategory(categoryKey) {
+  return assetManifest.assets
+    .filter((asset) => asset.category === categoryKey && asset.includeInToolbox)
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+function renderToolbox() {
+  const $toolbox = $("#toolbox");
+  $toolbox.empty();
+
+  getToolboxCategories().forEach((category) => {
+    const assets = getAssetsForCategory(category.key);
+    if (!assets.length) {
+      return;
+    }
+
+    const $section = $('<section class="toolbox-section"></section>');
+    const $header = $('<div class="toolbox-section-header"></div>');
+    const $title = $('<div class="toolbox-section-title"></div>').text(category.label);
+    const $count = $('<div class="toolbox-section-count"></div>').text(assets.length + " assets");
+    const $grid = $('<div class="toolbox-grid"></div>');
+
+    assets.forEach((asset) => {
+      const $tool = $('<div class="tool-element"></div>');
+      if (asset.type === "tile") {
+        $tool.addClass("tile-tool");
+      }
+
+      $tool.attr("title", asset.label + " (" + asset.gridCols + "x" + asset.gridRows + ")");
+      $tool.attr("data-type", asset.type);
+      $tool.attr("data-width", asset.width);
+      $tool.attr("data-height", asset.height);
+      $tool.attr("data-grid-cols", asset.gridCols);
+      $tool.attr("data-grid-rows", asset.gridRows);
+      $tool.attr("data-asset-id", asset.id);
+      $tool.attr("data-category", asset.category);
+      $tool.attr("data-label", asset.label);
+
+      const $img = $("<img>");
+      $img.attr("src", asset.src);
+      $img.attr("alt", asset.label);
+      $tool.append($img);
+      $grid.append($tool);
+    });
+
+    $header.append($title, $count);
+    $section.append($header, $grid);
+    $toolbox.append($section);
+  });
+}
+
+function initToolboxDraggable() {
+  $(".tool-element").draggable({
+    helper: "clone",
+    appendTo: "body",
+    zIndex: 10000
+  });
 }
 
 function applyCellSize() {
@@ -152,6 +218,16 @@ function clearSelection() {
 }
 
 function getElementGridSize($el) {
+  const explicitCols = parseInt($el.attr("data-grid-cols") || "0", 10);
+  const explicitRows = parseInt($el.attr("data-grid-rows") || "0", 10);
+
+  if (explicitCols > 0 && explicitRows > 0) {
+    return {
+      cols: explicitCols,
+      rows: explicitRows
+    };
+  }
+
   const elWidth = $el.outerWidth();
   const elHeight = $el.outerHeight();
 
@@ -211,14 +287,13 @@ function hasTileCollision($moving, left, top) {
   return false;
 }
 
-function hasPawnCollision($moving, left, top) {
+function hasPieceCollision($moving, left, top) {
   const moving = getElementCellsAt($moving, left, top);
-  if (moving.type !== "pawn") {
+  if (moving.type === "tile") {
     return false;
   }
 
-  const cell = moving.cells[0];
-  let collision = false;
+  const occupied = {};
 
   $(".map-element").each(function () {
     const $other = $(this);
@@ -226,21 +301,24 @@ function hasPawnCollision($moving, left, top) {
       return;
     }
 
-    if ($other.attr("data-type") !== "pawn") {
+    if ($other.attr("data-type") === "tile") {
       return;
     }
 
     const pos = $other.position();
     const other = getElementCellsAt($other, pos.left, pos.top);
-    const otherCell = other.cells[0];
-
-    if (otherCell.row === cell.row && otherCell.col === cell.col) {
-      collision = true;
-      return false;
-    }
+    other.cells.forEach((cell) => {
+      occupied[cell.row + "," + cell.col] = true;
+    });
   });
 
-  return collision;
+  for (const cell of moving.cells) {
+    if (occupied[cell.row + "," + cell.col]) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 function finalizeDragPosition() {
@@ -250,7 +328,7 @@ function finalizeDragPosition() {
   }
 
   const pos = $el.position();
-  if (hasTileCollision($el, pos.left, pos.top) || hasPawnCollision($el, pos.left, pos.top)) {
+  if (hasTileCollision($el, pos.left, pos.top) || hasPieceCollision($el, pos.left, pos.top)) {
     $el.css({
       left: dragState.origLeft + "px",
       top: dragState.origTop + "px"
@@ -328,15 +406,34 @@ $(document).on("mouseup", function () {
   isPainting = false;
 });
 
-function makeMapElement(type, imgSrc, left, top, width, height, rotation) {
+function makeMapElement(type, imgSrc, left, top, width, height, rotation, metadata = {}) {
   const $el = $('<div class="map-element"></div>');
   $el.attr("data-type", type);
   $el.attr("data-rotation", rotation || 0);
+  if (metadata.gridCols) {
+    $el.attr("data-grid-cols", metadata.gridCols);
+  }
+  if (metadata.gridRows) {
+    $el.attr("data-grid-rows", metadata.gridRows);
+  }
+  if (metadata.assetId) {
+    $el.attr("data-asset-id", metadata.assetId);
+  }
+  if (metadata.category) {
+    $el.attr("data-category", metadata.category);
+  }
+  if (metadata.label) {
+    $el.attr("data-label", metadata.label);
+  }
   $el.css({ left: left + "px", top: top + "px" });
 
   const $img = $("<img>");
   $img.attr("src", imgSrc);
   $img.attr("crossorigin", "anonymous");
+  if (metadata.label) {
+    $img.attr("alt", metadata.label);
+    $img.attr("title", metadata.label);
+  }
 
   if (width) {
     $img.css("width", width + "px");
@@ -378,6 +475,11 @@ function collectMapElements() {
     const pos = $el.position();
 
     result.push({
+      assetId: $el.attr("data-asset-id") || null,
+      category: $el.attr("data-category") || null,
+      label: $el.attr("data-label") || null,
+      gridCols: parseInt($el.attr("data-grid-cols") || "0", 10) || null,
+      gridRows: parseInt($el.attr("data-grid-rows") || "0", 10) || null,
       type: $el.attr("data-type"),
       left: pos.left,
       top: pos.top,
@@ -404,11 +506,18 @@ function loadMapElements(list) {
       element.type || "tile",
       element.imgSrc,
       element.left || 0,
-      element.top || 0,
-      element.width || null,
-      element.height || null,
-      element.rotation || 0
-    );
+        element.top || 0,
+        element.width || null,
+        element.height || null,
+        element.rotation || 0,
+        {
+          assetId: element.assetId || null,
+          category: element.category || null,
+          label: element.label || null,
+          gridCols: element.gridCols || null,
+          gridRows: element.gridRows || null
+        }
+      );
   });
 }
 
@@ -821,6 +930,8 @@ $(function () {
   initEditor("secondaryObjectiveEditor");
   initEditor("specialRulesEditor");
 
+  renderToolbox();
+  initToolboxDraggable();
   buildGrid();
 
   $("#pathGrid")
@@ -858,17 +969,16 @@ $(function () {
     $("#mapOuter").css("transform", "scale(" + currentZoom + ")");
   });
 
-  $(".tool-element").draggable({
-    helper: "clone",
-    appendTo: "body",
-    zIndex: 10000
-  });
-
   $("#mapOuter").droppable({
     accept: ".tool-element",
     drop: function (event, ui) {
       const type = ui.draggable.data("type") || "tile";
       const img = ui.draggable.find("img").attr("src");
+      const assetId = ui.draggable.data("assetId") || null;
+      const category = ui.draggable.data("category") || null;
+      const label = ui.draggable.data("label") || ui.draggable.find("img").attr("alt") || null;
+      const gridCols = parseInt(ui.draggable.data("gridCols") || "0", 10) || null;
+      const gridRows = parseInt(ui.draggable.data("gridRows") || "0", 10) || null;
 
       const offsetOuter = $("#mapOuter").offset();
       const dropLeft = (ui.offset.left - offsetOuter.left) / currentZoom;
@@ -880,8 +990,8 @@ $(function () {
       let col = Math.round(dropLeft / cellSize);
       let row = Math.round(dropTop / cellSize);
 
-      const cols = Math.max(1, Math.round(width / cellSize));
-      const rows = Math.max(1, Math.round(height / cellSize));
+      const cols = gridCols || Math.max(1, Math.round(width / cellSize));
+      const rows = gridRows || Math.max(1, Math.round(height / cellSize));
 
       const maxCol = GRID_COLS - cols;
       const maxRow = GRID_ROWS - rows;
@@ -892,9 +1002,15 @@ $(function () {
       const left = col * cellSize;
       const top = row * cellSize;
 
-      const $new = makeMapElement(type, img, left, top, width, height, 0);
+      const $new = makeMapElement(type, img, left, top, width, height, 0, {
+        assetId,
+        category,
+        label,
+        gridCols: cols,
+        gridRows: rows
+      });
 
-      if (hasTileCollision($new, left, top) || hasPawnCollision($new, left, top)) {
+      if (hasTileCollision($new, left, top) || hasPieceCollision($new, left, top)) {
         alert("That space is already occupied.");
         $new.remove();
       } else {
