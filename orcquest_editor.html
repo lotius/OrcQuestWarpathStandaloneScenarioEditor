@@ -20,76 +20,92 @@
 <body data-theme="dark">
   <header>
     <h1>OrcQuest Scenario Editor (Standalone)</h1>
+    <div id="headerTitleGroup">
+      <label for="scenarioTitle" class="header-field-label">Title</label>
+      <input type="text" id="scenarioTitle" placeholder="Quest Title">
+      <button id="btnOpenQuestInfo" type="button">Quest Information</button>
+    </div>
 
-    <button id="btnNew">New</button>
-    <button id="btnSaveJson">Save JSON</button>
+    <div id="headerActions">
+      <div class="header-action-group header-action-group-primary">
+        <button id="btnNew">New</button>
+        <div class="header-actions-divider" aria-hidden="true"></div>
+        <label class="file-input-label">
+          Load JSON
+          <input type="file" id="loadJsonInput" accept="application/json">
+        </label>
+        <button id="btnSaveJson">Save JSON</button>
+      </div>
 
-    <label class="file-input-label">
-      Load JSON
-      <input type="file" id="loadJsonInput" accept="application/json">
-    </label>
+      <div class="header-actions-divider" aria-hidden="true"></div>
 
-    <button id="btnDownloadPdf" class="push-right">Download PDF</button>
-    <button id="themeToggle">Light Mode</button>
+      <div class="header-action-group header-action-group-secondary">
+        <button id="btnDownloadPdf">Generate PDF</button>
+        <div class="header-actions-divider" aria-hidden="true"></div>
+        <button id="btnOpenManual">User Manual</button>
+        <button id="themeToggle">Light Mode</button>
+      </div>
+    </div>
   </header>
 
   <div class="layout">
-    <div class="panel" id="leftPanel">
-      <h2>Scenario Info</h2>
-
-      <label for="scenarioTitle">Title</label>
-      <input type="text" id="scenarioTitle">
-
-      <label for="mainObjectiveTitle">Main Objective Title</label>
-      <input type="text" id="mainObjectiveTitle">
-
-      <label for="secondaryObjectiveTitle">Secondary Objective Title</label>
-      <input type="text" id="secondaryObjectiveTitle">
-
-      <label>Introduction</label>
-      <div id="introEditor" class="rich-editor"></div>
-
-      <label>Main Objective</label>
-      <div id="mainObjectiveEditor" class="rich-editor"></div>
-
-      <label>Secondary Objective</label>
-      <div id="secondaryObjectiveEditor" class="rich-editor"></div>
-
-      <label>Special Rules</label>
-      <div id="specialRulesEditor" class="rich-editor"></div>
-    </div>
-
     <div class="panel" id="centerPanel">
       <div id="mapAreaWrapper">
-        <h2>Map & Path Grid</h2>
+        <div id="mapWorkspace">
+          <h2>Map & Path Grid</h2>
 
-        <div id="mapToolbar">
-          <span class="toolbar-label">Path color:</span>
-          <div class="color-btn color-blue" data-path="blue" title="Blue patrol"></div>
-          <div class="color-btn color-yellow" data-path="yellow" title="Yellow patrol"></div>
-          <div class="color-btn color-red" data-path="red" title="Red patrol"></div>
-          <div class="color-btn color-green" data-path="green" title="Point of Interest"></div>
-          <div class="color-btn color-clear" data-path="clear" title="Clear cell"></div>
+          <div id="mapToolbar">
+            <div class="toolbar-cell toolbar-cell-path">
+              <span class="toolbar-label">Path color:</span>
+              <div class="color-btn color-blue" data-path="blue" title="Blue patrol"></div>
+              <div class="color-btn color-yellow" data-path="yellow" title="Yellow patrol"></div>
+              <div class="color-btn color-red" data-path="red" title="Red patrol"></div>
+              <div class="color-btn color-green" data-path="green" title="Point of Interest"></div>
+              <div class="color-btn color-clear" data-path="clear" title="Clear cell"></div>
 
-          <label class="toolbar-checkbox">
-            <input type="checkbox" id="editPathsToggle">
-            Edit paths
-          </label>
+              <label class="toolbar-checkbox">
+                <input type="checkbox" id="editPathsToggle">
+                Edit paths
+              </label>
+            </div>
 
-          <span class="toolbar-label">Zoom:</span>
-          <input type="range" id="zoomRange" min="50" max="200" value="100">
-        </div>
+            <div id="mapToolbarDivider" aria-hidden="true"></div>
 
-        <div id="mapZoomWrapper">
-          <div id="mapOuter">
-            <div id="mapElements"></div>
-            <div id="pathGrid"></div>
+            <div class="toolbar-cell toolbar-cell-grid-inputs">
+              <span class="toolbar-label">Grid</span>
+              <input type="number" id="gridColsInput" class="toolbar-grid-input" min="1" value="40" aria-label="Grid columns">
+              <span class="toolbar-label">x</span>
+              <input type="number" id="gridRowsInput" class="toolbar-grid-input" min="1" value="35" aria-label="Grid rows">
+            </div>
+
+            <div class="toolbar-cell toolbar-cell-zoom">
+              <span class="toolbar-label">Zoom</span>
+              <input type="range" id="zoomRange" min="50" max="200" value="100">
+              <span id="zoomValueLabel" class="toolbar-zoom-value">100%</span>
+            </div>
+
+            <div class="toolbar-cell toolbar-cell-grid-buttons">
+              <button id="btnApplyGridSize" type="button">Resize Grid</button>
+              <button id="btnCompactMap" type="button">Compact Map</button>
+            </div>
+          </div>
+
+          <div id="mapZoomWrapper">
+            <div id="mapOuter">
+              <div id="mapElements"></div>
+              <div id="pathGrid"></div>
+            </div>
           </div>
         </div>
 
-        <div>
-          <div class="tool-label">Local Toolbox (drag onto board)</div>
-          <div id="toolbox"></div>
+        <div id="toolboxDock">
+          <div id="toolboxShell">
+            <div id="toolboxControls">
+              <input type="text" id="toolboxSearch" placeholder="Search tiles and pieces">
+              <div id="toolboxFilterBar"></div>
+            </div>
+            <div id="toolbox"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -147,6 +163,124 @@
     </div>
   </div>
 
+  <div id="questInfoModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-quest" role="dialog" aria-modal="true" aria-labelledby="questInfoTitle">
+      <div class="modal-header">
+        <h2 id="questInfoTitle">Quest Information</h2>
+        <button id="btnCloseQuestInfo" type="button">Close</button>
+      </div>
+      <div class="modal-body quest-modal-body">
+        <div class="quest-info-topbar">
+          <div class="quest-info-title-group">
+            <label for="scenarioTitleModal">Title</label>
+            <input type="text" id="scenarioTitleModal" placeholder="Quest Title">
+          </div>
+        </div>
+
+        <div class="quest-editor-section">
+          <label>Introduction</label>
+          <div id="introEditor" class="rich-editor"></div>
+        </div>
+
+        <div class="quest-editor-section">
+          <div class="quest-field">
+            <label for="mainObjectiveTitle">Main Objective</label>
+            <input type="text" id="mainObjectiveTitle" placeholder="Main objective heading">
+          </div>
+          <label>Main Objective Details</label>
+          <div id="mainObjectiveEditor" class="rich-editor"></div>
+        </div>
+
+        <div class="quest-objective-actions">
+          <button id="btnAddSecondaryObjective" type="button">Add Secondary Objective</button>
+          <button id="btnAddOptionalObjective" type="button">Add Optional Objective</button>
+        </div>
+
+        <div id="additionalObjectivesContainer"></div>
+
+        <template id="additionalObjectiveTemplate">
+          <section class="quest-editor-section additional-objective-block">
+            <div class="additional-objective-header">
+              <div class="quest-field">
+                <label class="additional-objective-label">Secondary Objective</label>
+                <input type="text" class="additional-objective-title" placeholder="Objective heading">
+              </div>
+              <button type="button" class="remove-additional-objective">Remove</button>
+            </div>
+            <label class="additional-objective-details-label">Objective Details</label>
+            <div class="rich-editor additional-objective-editor"></div>
+          </section>
+        </template>
+
+        <div class="quest-editor-section">
+          <label>Special Rules</label>
+          <div id="specialRulesEditor" class="rich-editor"></div>
+        </div>
+
+        <div class="hidden">
+          <input type="text" id="secondaryObjectiveTitle">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="manualModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+      <div class="modal-header">
+        <h2 id="manualTitle">Editor Manual</h2>
+        <button id="btnCloseManual" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>This manual focuses on using the editor to build, save, reopen, and export OrcQuest quests.</p>
+
+        <h3>1. Enter Quest Information</h3>
+        <p>Use the <strong>Quest Information</strong> button in the header to open the writing window. The header title and modal title are linked, so changing one updates the other. In the modal you can write the introduction, main objective details, special rules, and add as many secondary or optional objectives as you need.</p>
+
+        <h3>2. Build The Map</h3>
+        <p>Use the center panel to drag map tiles and placeable pieces onto the grid. The bottom dock contains search, category filters, an optional <strong>Recent</strong> filter, and the asset trays. Map tiles always sit underneath other placed pieces and underneath painted paths.</p>
+
+        <h3>3. Move, Rotate, And Remove Pieces</h3>
+        <p>Drag placed elements to reposition them. Right-click a placed element to rotate it by 90 degrees. Use the controls shown on the selected element to remove it. If you try to place or move something into an occupied space, the editor will try to snap it to the nearest valid grid position instead.</p>
+
+        <h3>4. Paint Paths And Points Of Interest</h3>
+        <p>Choose a path color, enable <strong>Edit paths</strong>, then click and drag across the grid. Blue, yellow, and red are patrol colors, green can be used for points of interest, and the clear option removes painted cells.</p>
+
+        <h3>5. Adjust Zoom And Grid Size</h3>
+        <p>Use the zoom slider to change the map magnification and read the current zoom percentage beside it. Use the grid X and Y inputs with <strong>Resize Grid</strong> to change board size. If shrinking the board would cut off content, the editor will warn you first. <strong>Compact Map</strong> shifts everything as far up and left as possible so it is easier to reduce the grid without losing content.</p>
+
+        <h3>6. Add Hostiles And Named Characters</h3>
+        <p>Use the right panel to add main reserve enemies, create up to three patrol groups, and optionally define a named character with stats. These values are included in saved JSON files and exported PDFs.</p>
+
+        <h3>7. Save And Reload Quests</h3>
+        <p>Click <strong>Save JSON</strong> to save your current quest. A quest title is required before JSON can be saved. Use <strong>Load JSON</strong> to reopen a saved quest and restore the text, map, paths, board size, objectives, hostiles, and named character data.</p>
+
+        <h3>8. Export A PDF</h3>
+        <p>Click <strong>Generate PDF</strong> to create a PDF snapshot of the quest. The export includes the map image, quest text sections, hostile reserve, patrol information, and named character details.</p>
+
+        <h3>9. Recommended Workflow</h3>
+        <p>Set the quest title, build the map, paint paths, write the quest information, fill out reserve and patrol details, save a JSON working file, and then export a PDF when you want a printable version.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="resizeConfirmModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="resizeConfirmTitle">
+      <div class="modal-header">
+        <h2 id="resizeConfirmTitle">Confirm Grid Resize</h2>
+        <button id="btnCloseResizeConfirm" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p id="resizeConfirmMessage"></p>
+        <div id="resizeConfirmActions" class="modal-actions">
+          <button id="btnResizeCompactFirst" type="button" class="hidden">Compact Map Then Resize</button>
+          <button id="btnResizeContinue" type="button">Continue Resize</button>
+          <button id="btnResizeCancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <div id="loadingOverlay">Generating PDF...</div>
   <div id="pdfContainer"></div>
 

@@ -1,55 +1,256 @@
 # OrcQuest Scenario Editor
 
-This project is a standalone browser-based scenario editor for **OrcQuest Warpath**.
+## Overview
 
-It is designed to help build custom scenarios by combining:
+This project is a standalone browser-based quest editor for **OrcQuest Warpath**. It combines a map-building board, path painting tools, quest-writing tools, hostile setup, JSON save/load, and PDF export in a single offline-friendly editor.
 
-- scenario text and objectives
-- a drag-and-drop map editor
-- patrol path markup
-- hostiles and named character setup
+The editor is designed to be used locally with image assets stored in `images/` and excluded from version control.
+
+Current features include:
+
+- header-based quest title entry
+- a full-screen `Quest Information` modal for writing quest text
+- support for one main objective plus multiple secondary and optional objectives
+- a grid-based map editor with drag, drop, rotate, remove, and collision-aware placement
+- path and point-of-interest painting directly on the board
+- dynamic board resizing and map compaction
+- a bottom asset dock with search, category filters, and a `Recent` category
+- reserve, patrol, and named character setup
 - JSON save/load
 - PDF export
 
-The editor is intended to run locally and offline. Third-party JavaScript and CSS dependencies are vendored into the project, and copyrighted game image assets are expected to live in a local `images/` folder that is ignored by Git.
+## Using The Editor
 
-## Project Structure
+### Before You Start
 
-- [orcquest_editor.html](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/orcquest_editor.html)
-  Main entry point for the editor.
-- [styles/editor.css](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/styles/editor.css)
-  Main styling for layout, toolbox, panels, grid, and theme.
-- [scripts/app.js](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/scripts/app.js)
-  Main application logic.
-- [scripts/generate_asset_manifest.ps1](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/scripts/generate_asset_manifest.ps1)
-  Builds the asset manifest from local image folders.
-- [scripts/asset-manifest.js](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/scripts/asset-manifest.js)
-  Generated file used by the editor to populate the toolbox.
-- [vendor/](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/vendor)
-  Local copies of third-party libraries used by the editor.
-- [images/](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/images)
-  Local game assets. This folder is ignored by Git.
+Make sure the project contains:
 
-## What The Editor Does
+- `orcquest_editor.html`
+- `styles/`
+- `scripts/`
+- `vendor/`
+- a local `images/` folder containing your OrcQuest assets
 
-The editor currently supports:
+Then open `orcquest_editor.html` in a browser.
 
-- entering a scenario title
-- writing introduction, main objective, secondary objective, and special rules with rich text formatting
-- placing map tiles and board pieces onto a grid-aligned board
-- rotating placed pieces with right-click
-- deleting placed pieces
-- painting colored path cells on the map
-- setting up a main reserve
-- setting up up to 3 patrol groups
-- optionally defining a named character
-- saving the scenario as JSON
-- loading a scenario from JSON
-- generating a PDF export
+### Header Controls
 
-## Image Categories
+The header contains the main project controls:
 
-The editor currently expects local assets in the following folders under `images/`:
+- `Quest Title`
+  Sets the quest name. This field is linked to the title field inside the `Quest Information` modal.
+- `Quest Information`
+  Opens the large writing modal for quest text and objective setup.
+- `New`
+  Clears the current quest after confirmation.
+- `Load JSON`
+  Reopens a previously saved quest.
+- `Save JSON`
+  Saves the current quest as JSON. A quest title is required before saving.
+- `Generate PDF`
+  Exports the current quest as a PDF.
+- `User Manual`
+  Opens the in-editor usage guide.
+- `Light Mode` / `Dark Mode`
+  Switches the editor theme.
+
+### Writing Quest Information
+
+Click `Quest Information` to open the writing modal.
+
+Inside that modal you can edit:
+
+- quest title
+- main objective heading
+- main objective details
+- introduction
+- special rules
+- additional secondary objectives
+- additional optional objectives
+
+Objective tools:
+
+- `Add Secondary Objective`
+  Adds another secondary objective block.
+- `Add Optional Objective`
+  Adds an optional objective block.
+- `Remove`
+  Deletes an added secondary or optional objective block.
+
+All text editors support basic rich text formatting through Quill.
+
+### Building The Map
+
+Use the center panel to assemble the board.
+
+Map behavior:
+
+- drag assets from the bottom dock onto the grid
+- drag placed items to move them
+- right-click placed items to rotate them
+- use the selected item controls to remove them
+- map tiles always stay underneath other pieces
+- map tiles also stay underneath painted paths
+
+Collision behavior:
+
+- map tiles cannot overlap other map tiles
+- non-tile pieces cannot overlap other non-tile pieces
+- if a drop or move is blocked, the editor tries to place the item in the nearest valid grid position instead
+
+### Using The Asset Dock
+
+The bottom dock contains the local asset browser.
+
+Tools in the dock:
+
+- search box
+- category filter buttons
+- optional `Recent` filter once you have placed assets
+- asset trays by category
+
+Current asset categories include:
+
+- `Map Tiles`
+- `Doors & Walls`
+- `Enemies`
+- `Entrance & Patrol Arrows`
+- `Furniture`
+- `Heroes`
+- `Misc`
+
+`Map Tile Numbers` are not shown in the dock because they are intended for output support rather than direct placement.
+
+### Path Editing
+
+Use the map toolbar above the grid to paint patrol paths and points of interest.
+
+Available path colors:
+
+- blue
+- yellow
+- red
+- green
+- clear
+
+How to paint:
+
+1. choose a path color
+2. enable `Edit paths`
+3. click and drag across the grid
+
+Use `clear` to erase painted cells.
+
+### Zoom And Grid Tools
+
+The map toolbar also contains zoom and grid controls.
+
+Zoom:
+
+- use the slider to zoom in or out
+- the read-only percentage label shows the current zoom level
+- the editor auto-fits the map to about `95%` of the available horizontal space on initial load, but never below `100%`
+
+Grid:
+
+- edit the X and Y values to set board size
+- click `Resize Grid` to apply the new size
+- if shrinking the board would cut off map content, the editor warns you first
+- if possible, the resize prompt offers `Compact Map Then Resize`
+
+`Compact Map` shifts all placed elements and painted paths as far up and left as possible while preserving their relative layout.
+
+### Hostiles And Named Character
+
+The right panel is used for scenario-side hostile setup.
+
+Current controls allow you to:
+
+- add main reserve hostiles
+- create up to three patrol groups
+- set the max number for each patrol
+- add hostile images to each patrol column
+- optionally define a named character and its stats
+
+### Saving And Reloading
+
+Use `Save JSON` to save your work and `Load JSON` to reopen it later.
+
+The saved JSON includes:
+
+- quest title and objective metadata
+- quest text sections
+- additional objectives
+- board size
+- painted path grid
+- placed map elements
+- reserve and patrol data
+- named character data
+
+If the quest title is blank when saving JSON, the editor shows a centered toast warning and does not create a generic filename.
+
+### PDF Export
+
+Use `Generate PDF` to create a PDF version of the quest.
+
+The export currently includes:
+
+- quest title
+- map snapshot
+- introduction
+- main objective
+- secondary and optional objectives
+- special rules
+- main reserve
+- patrol information
+- named character information
+
+The long-term tile-number and quantity summary is still planned but not fully implemented yet.
+
+## Recommended Workflow
+
+1. Set the quest title.
+2. Build the map with tiles and pieces.
+3. Paint patrol paths and points of interest.
+4. Open `Quest Information` and write the quest text.
+5. Add reserve, patrol, and named character data.
+6. Save the quest as JSON.
+7. Export the quest as a PDF when ready.
+
+If you add, remove, or rename asset files, regenerate the manifest before reopening the editor.
+
+## Technical Notes
+
+### Project Structure
+
+- `orcquest_editor.html`
+  Main HTML entry point.
+- `styles/editor.css`
+  Layout and visual styling.
+- `scripts/app.js`
+  Main editor logic.
+- `scripts/generate_asset_manifest.ps1`
+  Generates the asset manifest from local images.
+- `scripts/asset-manifest.js`
+  Generated asset data consumed by the editor.
+- `vendor/`
+  Offline third-party dependencies.
+- `images/`
+  Local game assets, ignored by Git.
+
+### Asset Manifest
+
+The toolbox is generated from `scripts/asset-manifest.js`, which is created by scanning the local `images/` folders with `scripts/generate_asset_manifest.ps1`.
+
+When assets change, regenerate the manifest with:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate_asset_manifest.ps1
+```
+
+### Expected Asset Folders
+
+The editor currently expects these image folders:
 
 - `doorswalls`
 - `enemies`
@@ -60,92 +261,45 @@ The editor currently expects local assets in the following folders under `images
 - `maptilenumbers`
 - `misc`
 
-Images are not included as they are copyrighted material from Monolith Games.
+### Grid Footprints
 
-### Category Notes
+Each asset gets a logical board footprint:
 
-- `maptiles`
-  Used in the toolbox as large board tiles.
-- `maptilenumbers`
-  Not shown in the toolbox. Intended for PDF/output support so players can identify which physical map tiles to pull from the box.
-- `heroes`
-  Includes both green and blue variants based on your current asset naming.
-- all other categories
-  Shown in the toolbox as placeable board pieces.
-
-## How Asset Sizing Works
-
-Asset sizing is generated automatically from the image files.
-
-The manifest generator converts image dimensions into logical board footprints:
-
-- map tiles use actual pixel size in 30px grid units
-- most pieces use a normalized scale where `120x120` source pixels is treated as `1x1` board space
+- `maptiles` and `maptilenumbers` use their real image dimensions converted into 30px grid cells
+- most other categories treat `120x120` source pixels as `1x1` board space
 
 Examples:
 
-- `300x300` map tile -> `10x10` cells
-- `300x150` map tile -> `10x5` cells
-- `120x120` token -> `1x1` cell
-- `120x225` piece -> `1x2` cells
-- `120x334` wall -> `1x3` cells
+- `300x300` map tile -> `10x10`
+- `300x150` map tile -> `10x5`
+- `120x120` token -> `1x1`
+- `120x225` piece -> `1x2`
+- `120x334` wall -> `1x3`
 
-This logic is defined in [generate_asset_manifest.ps1](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/scripts/generate_asset_manifest.ps1).
+Those footprint values are used for placement, movement, rotation, collision, save/load, and export support.
 
-## How To Use The Editor
+### Offline Dependencies
 
-1. Open [orcquest_editor.html](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/orcquest_editor.html) in your browser.
-2. Enter the scenario title and text sections on the left.
-3. In the center panel, drag map tiles and pieces from the toolbox onto the board.
-4. Use right-click on a placed element to rotate it by 90 degrees.
-5. Use the delete button on a selected element to remove it.
-6. Enable `Edit paths` to paint colored path cells on the map.
-7. Use the right panel to add reserve units, patrols, and an optional named character.
-8. Use `Save JSON` to save your work.
-9. Use `Load JSON` to reopen a previously saved scenario.
-10. Use `Download PDF` to export the scenario.
+The editor uses vendored local copies of:
 
-## Rebuilding The Asset Manifest
+- jQuery
+- jQuery UI
+- Quill
+- html2canvas
+- html2pdf.js
 
-Whenever image files are added, removed, or renamed, regenerate the toolbox manifest:
+### Current Limitations
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate_asset_manifest.ps1
-```
+- hostile and patrol pickers are still prompt-based rather than fully integrated with the local asset browser
+- PDF export is still basic and does not yet produce the full tile-requirement summary
+- expansion-based asset filtering has not been implemented yet
 
-This updates [asset-manifest.js](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/scripts/asset-manifest.js), which the editor reads on load.
+## Known Bugs
 
-## Save Format
+- Zoom-related placement still needs work. When zooming in or out, click, drag, and drop behavior in the grid area can start to behave strangely. The editor likely still needs additional coordinate-handling logic to fully account for different zoom levels during interaction.
 
-The JSON save format contains:
+### Version Control
 
-- scenario metadata
-- rich-text sections
-- painted grid data
-- placed map elements
-- reserve and patrol setup
-- named character data
-
-Placed map elements also carry asset metadata such as category, asset id, and label so the editor can later support richer exports and reporting.
-
-## Current Limitations
-
-- The hostile and patrol pickers in the right panel still rely on manual prompts rather than using the local image library.
-- PDF output is still basic and does not yet fully generate the map tile requirement summary described in the current design.
-- Zoom and grid snapping need more refinement, especially for drag/drop precision.
-- The expansion-based filtering idea has not been implemented yet.
-
-## Recommended Workflow
-
-When updating assets:
-
-1. Add or rename images inside the local `images/` folders.
-2. Regenerate the asset manifest.
-3. Open the editor and confirm toolbox categories and footprints look correct.
-4. Save a scenario JSON snapshot before making major map-editor changes.
-
-## Version Control Notes
-
-- Image assets are ignored in [.gitignore](/c:/Users/hader/OneDrive/Games/Board%20Games/OrcQuest%20Warpath/StandaloneEditor/.gitignore).
-- Source code, vendored libraries, and generated manifest files can be tracked in Git.
-- If this project is pushed to GitHub, copyrighted image assets should remain local unless you have permission to distribute them.
+- local assets are ignored in `.gitignore`
+- source code, vendor files, and generated manifest files can be tracked in Git
+- copyrighted images should remain local unless you have permission to distribute them
