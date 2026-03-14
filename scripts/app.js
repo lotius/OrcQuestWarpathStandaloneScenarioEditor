@@ -16,10 +16,10 @@ let selectedElement = null;
 
 const dragState = {
   el: null,
-  startX: 0,
-  startY: 0,
   origLeft: 0,
-  origTop: 0
+  origTop: 0,
+  grabOffsetLeft: 0,
+  grabOffsetTop: 0
 };
 
 const toolboxState = {
@@ -463,6 +463,59 @@ function applyCellSize() {
   });
 }
 
+function getEventClientPoint(event, fallback = null) {
+  const sourceEvent = event?.originalEvent || event;
+  const clientX = sourceEvent?.clientX;
+  const clientY = sourceEvent?.clientY;
+
+  if (Number.isFinite(clientX) && Number.isFinite(clientY)) {
+    return { x: clientX, y: clientY };
+  }
+
+  if (fallback) {
+    return fallback;
+  }
+
+  return null;
+}
+
+function getMapPointFromClient(clientX, clientY) {
+  const mapOuter = document.getElementById("mapOuter");
+  if (!mapOuter) {
+    return { left: 0, top: 0 };
+  }
+
+  const rect = mapOuter.getBoundingClientRect();
+  return {
+    left: (clientX - rect.left) / currentZoom,
+    top: (clientY - rect.top) / currentZoom
+  };
+}
+
+function getMapPointFromEvent(event, fallback = null) {
+  const clientPoint = getEventClientPoint(event, fallback);
+  if (!clientPoint) {
+    return { left: 0, top: 0 };
+  }
+
+  return getMapPointFromClient(clientPoint.x, clientPoint.y);
+}
+
+function getMapElementPosition($el) {
+  const element = $el?.[0];
+  if (!element) {
+    return { left: 0, top: 0 };
+  }
+
+  const inlineLeft = parseFloat(element.style.left);
+  const inlineTop = parseFloat(element.style.top);
+
+  return {
+    left: Number.isFinite(inlineLeft) ? inlineLeft : 0,
+    top: Number.isFinite(inlineTop) ? inlineTop : 0
+  };
+}
+
 function buildGrid() {
   const grid = $("#pathGrid");
   grid.empty();
@@ -551,7 +604,7 @@ function removeOutOfBoundsElements(nextCols, nextRows) {
 
   $(".map-element").each(function () {
     const $el = $(this);
-    const pos = $el.position();
+    const pos = getMapElementPosition($el);
     const { cols, rows } = getElementGridSize($el);
     const startCol = Math.round(pos.left / cellSize);
     const startRow = Math.round(pos.top / cellSize);
@@ -588,7 +641,7 @@ function compactMapContents() {
   let minRow = Number.POSITIVE_INFINITY;
 
   $(".map-element").each(function () {
-    const pos = $(this).position();
+    const pos = getMapElementPosition($(this));
     minCol = Math.min(minCol, Math.round(pos.left / cellSize));
     minRow = Math.min(minRow, Math.round(pos.top / cellSize));
   });
@@ -608,7 +661,7 @@ function compactMapContents() {
 
   $(".map-element").each(function () {
     const $el = $(this);
-    const pos = $el.position();
+    const pos = getMapElementPosition($el);
     $el.css({
       left: Math.max(0, pos.left - (minCol * cellSize)) + "px",
       top: Math.max(0, pos.top - (minRow * cellSize)) + "px"
@@ -628,7 +681,7 @@ function getMapOccupancyBounds() {
 
   $(".map-element").each(function () {
     const $el = $(this);
-    const pos = $el.position();
+    const pos = getMapElementPosition($el);
     const { cols, rows } = getElementGridSize($el);
     const startCol = Math.round(pos.left / cellSize);
     const startRow = Math.round(pos.top / cellSize);
@@ -891,7 +944,7 @@ function hasTileCollision($moving, left, top) {
       return;
     }
 
-    const pos = $other.position();
+    const pos = getMapElementPosition($other);
     const otherBounds = getElementBoundsAt($other, pos.left, pos.top);
     if (boundsOverlap(movingBounds, otherBounds)) {
       collided = true;
@@ -920,7 +973,7 @@ function hasPieceCollision($moving, left, top) {
       return;
     }
 
-    const pos = $other.position();
+    const pos = getMapElementPosition($other);
     const otherBounds = getElementBoundsAt($other, pos.left, pos.top);
     if (boundsOverlap(movingBounds, otherBounds)) {
       collided = true;
@@ -937,7 +990,7 @@ function finalizeDragPosition() {
     return;
   }
 
-  const pos = $el.position();
+  const pos = getMapElementPosition($el);
   if (hasPlacementCollision($el, pos.left, pos.top)) {
     const targetCol = Math.round(pos.left / cellSize);
     const targetRow = Math.round(pos.top / cellSize);
@@ -987,7 +1040,7 @@ function updateElementImageTransform($el) {
 function rotateMapElement($el) {
   const currentRotation = parseInt($el.attr("data-rotation") || "0", 10);
   const nextRotation = (currentRotation + 90) % 360;
-  const pos = $el.position();
+  const pos = getMapElementPosition($el);
   const currentSize = getElementGridSize($el);
 
   let nextCols = currentSize.cols;
@@ -1045,12 +1098,13 @@ function attachCustomDrag($el) {
     selectElement($el);
 
     dragState.el = $el;
-    dragState.startX = event.pageX;
-    dragState.startY = event.pageY;
 
-    const pos = $el.position();
+    const pos = getMapElementPosition($el);
     dragState.origLeft = pos.left;
     dragState.origTop = pos.top;
+    const pointer = getMapPointFromEvent(event);
+    dragState.grabOffsetLeft = pointer.left - pos.left;
+    dragState.grabOffsetTop = pointer.top - pos.top;
 
     event.preventDefault();
   });
@@ -1067,13 +1121,12 @@ $(document).on("mousemove", function (event) {
     return;
   }
 
-  const dx = (event.pageX - dragState.startX) / currentZoom;
-  const dy = (event.pageY - dragState.startY) / currentZoom;
   const $el = dragState.el;
+  const pointer = getMapPointFromEvent(event);
   const { cols, rows } = getElementGridSize($el);
 
-  let col = Math.round((dragState.origLeft + dx) / cellSize);
-  let row = Math.round((dragState.origTop + dy) / cellSize);
+  let col = Math.round((pointer.left - dragState.grabOffsetLeft) / cellSize);
+  let row = Math.round((pointer.top - dragState.grabOffsetTop) / cellSize);
 
   const maxCol = gridCols - cols;
   const maxRow = gridRows - rows;
@@ -1159,7 +1212,7 @@ function collectMapElements() {
   $(".map-element").each(function () {
     const $el = $(this);
     const $img = $el.find("img").first();
-    const pos = $el.position();
+    const pos = getMapElementPosition($el);
 
     result.push({
       assetId: $el.attr("data-asset-id") || null,
@@ -1808,18 +1861,18 @@ $(function () {
       const assetGridCols = parseInt(ui.draggable.data("gridCols") || "0", 10) || null;
       const assetGridRows = parseInt(ui.draggable.data("gridRows") || "0", 10) || null;
 
-      const $zoomWrapper = $("#mapZoomWrapper");
-      const offsetOuter = $("#mapOuter").offset();
-      const pageX = event.pageX || ui.offset.left;
-      const pageY = event.pageY || ui.offset.top;
-      const dropLeft = ((pageX - offsetOuter.left) + $zoomWrapper.scrollLeft()) / currentZoom;
-      const dropTop = ((pageY - offsetOuter.top) + $zoomWrapper.scrollTop()) / currentZoom;
+      const helperOffset = ui.helper?.offset() || ui.offset || { left: 0, top: 0 };
+      const fallbackClientPoint = {
+        x: helperOffset.left + (ui.helper?.outerWidth() || 0) / 2 - window.pageXOffset,
+        y: helperOffset.top + (ui.helper?.outerHeight() || 0) / 2 - window.pageYOffset
+      };
+      const dropPoint = getMapPointFromEvent(event, fallbackClientPoint);
 
       const width = parseInt(ui.draggable.data("width") || cellSize, 10);
       const height = parseInt(ui.draggable.data("height") || cellSize, 10);
 
-      let col = Math.round(dropLeft / cellSize);
-      let row = Math.round(dropTop / cellSize);
+      let col = Math.round(dropPoint.left / cellSize);
+      let row = Math.round(dropPoint.top / cellSize);
 
       const cols = assetGridCols || Math.max(1, Math.round(width / cellSize));
       const rows = assetGridRows || Math.max(1, Math.round(height / cellSize));
