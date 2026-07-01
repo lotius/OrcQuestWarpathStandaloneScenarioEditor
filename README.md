@@ -11,11 +11,13 @@ Current features include:
 - header-based quest title entry
 - a full-screen `Quest Information` modal for writing quest text
 - support for one main objective plus multiple secondary and optional objectives
-- a grid-based map editor with drag, drop, rotate, remove, and collision-aware placement
+- a grid-based map editor with drag, drop, rotate, flip, remove, and collision-aware placement
+- double-sided map tiles with a flip control and optional one-per-physical-tile placement limits
 - path and point-of-interest painting directly on the board
 - dynamic board resizing and map compaction
-- a bottom asset dock with search, category filters, and a `Recent` category
+- a bottom asset dock with search, category filters, asset name labels, and a `Recent` category
 - reserve, patrol, and named character setup
+- autosave with up to 30 steps of undo/redo that survive a page reload
 - JSON save/load
 - PDF export
 
@@ -230,9 +232,17 @@ If you add, remove, or rename asset files, regenerate the manifest before reopen
 - `scripts/app.js`
   Main editor logic.
 - `scripts/generate_asset_manifest.ps1`
-  Generates the asset manifest from local images.
+  Generates the asset manifest from local images, enriched with expansion/limit data.
 - `scripts/asset-manifest.js`
   Generated asset data consumed by the editor.
+- `scripts/extract_component_data.py`
+  Extracts the game component list from the Excel workbook in `notes/`.
+- `scripts/asset_expansion_overrides.json`
+  Hand-maintained image-to-component map (canonical names, expansions, limits, renames).
+- `scripts/rename_assets.py`
+  Applies the renames to `images/` reversibly, logging to `data/asset_rename_log.json`.
+- `data/`
+  Generated component data (`orcquest_components.json`, `manifest_enrichment.json`) and the rename log.
 - `vendor/`
   Offline third-party dependencies.
 - `images/`
@@ -246,6 +256,13 @@ When assets change, regenerate the manifest with:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate_asset_manifest.ps1
+```
+
+Each asset is tagged with its `expansion`, canonical `limit` (physical copies in the game), and a `limitGroup` (assets that share one physical pool). These come from the game component list: `scripts/extract_component_data.py` reads the Excel workbook in `notes/` into `data/`, and the manifest generator applies that plus the hand-maintained `scripts/asset_expansion_overrides.json`. Tiles are tagged automatically by code; objects and named enemies are tagged (and their placeholder art renamed) through the overrides map. To rename placeholder art to canonical names:
+
+```powershell
+python scripts\rename_assets.py            # apply (reversible; writes data\asset_rename_log.json)
+python scripts\rename_assets.py --revert   # undo
 ```
 
 ### Expected Asset Folders
@@ -292,11 +309,34 @@ The editor uses vendored local copies of:
 
 - hostile and patrol pickers are still prompt-based rather than fully integrated with the local asset browser
 - PDF export is still basic and does not yet produce the full tile-requirement summary
-- expansion-based asset filtering has not been implemented yet
+- hero art and some monster enemies are not yet matched to their canonical characters, so they carry no expansion/limit data
 
-## Known Bugs
+## Autosave And Undo
 
-- Zoom-related placement still needs work. When zooming in or out, click, drag, and drop behavior in the grid area can start to behave strangely. The editor likely still needs additional coordinate-handling logic to fully account for different zoom levels during interaction.
+The editor continuously autosaves the current quest to browser `localStorage` and keeps up to 30 steps of history.
+
+- `Undo` / `Redo` header buttons, or `Ctrl+Z` / `Ctrl+Y` (`Ctrl+Shift+Z` also redoes)
+- when typing in a text field, `Ctrl+Z` performs normal text undo instead
+- reopening the editor restores your previous session, with the remaining undo steps intact
+- history is stored in the browser only; it is not written into the exported `.json` file, so shared quest files stay small
+
+## Map Tile Sides And Limits
+
+Map tiles are double-sided (for example `01A` and `01B` are the two faces of the same physical tile).
+
+- hover or select a placed tile to reveal its controls, then use the flip button (or press `F`) to switch to the other side while keeping its position and rotation
+- enable `Enforce tile limits` in the map toolbar to allow each physical tile to be placed only once; already-used tiles are dimmed in the picker and blocked from being placed again
+- the toggle is remembered between sessions
+
+## Component Limits And Expansion Filter
+
+The asset dock and map toolbar expose the physical component data pulled from the game's component list:
+
+- the `Expansion` dropdown above the asset trays filters the dock to a single expansion (`Corebox`, `Death Crypt`, etc.), or shows all
+- `Enforce component limits` in the map toolbar caps each component to the number of physical copies in the game (for example six Barrels, twelve Simple Doors); a component's open/closed faces or multiple art copies share one pool. Once a pool is used up, those assets are dimmed in the dock and blocked from being placed
+- component limits also cover map tiles: because `01A` and `01B` are the two faces of one physical tile, placing either side makes both unavailable (each physical tile is limited to a single placement)
+- like tile limits, the toggle is remembered between sessions
+- these limits come from `data/orcquest_components.json`; see the technical notes for how the component data feeds the manifest
 
 ### Version Control
 

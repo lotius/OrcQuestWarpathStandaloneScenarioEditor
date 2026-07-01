@@ -1,0 +1,244 @@
+{
+  "applied": [
+    {
+      "old": "images/doorswalls/door.jpg",
+      "new": "images/doorswalls/simpleDoorClosed.jpg"
+    },
+    {
+      "old": "images/doorswalls/doorOpen.jpg",
+      "new": "images/doorswalls/simpleDoorOpen.jpg"
+    },
+    {
+      "old": "images/doorswalls/doubleDoor.jpg",
+      "new": "images/doorswalls/doubleDoorClosed.jpg"
+    },
+    {
+      "old": "images/doorswalls/strongDoor.jpg",
+      "new": "images/doorswalls/reinforcedDoorClosed.jpg"
+    },
+    {
+      "old": "images/doorswalls/strongDoorOpen.jpg",
+      "new": "images/doorswalls/reinforcedDoorOpen.jpg"
+    },
+    {
+      "old": "images/doorswalls/doorBroke.jpg",
+      "new": "images/doorswalls/destroyedDoor.jpg"
+    },
+    {
+      "old": "images/doorswalls/wallBroke.jpg",
+      "new": "images/doorswalls/destroyedWall.jpg"
+    },
+    {
+      "old": "images/furniture/arsenal.jpg",
+      "new": "images/furniture/rack1.jpg"
+    },
+    {
+      "old": "images/furniture/arsenal2.jpg",
+      "new": "images/furniture/rack2.jpg"
+    },
+    {
+      "old": "images/furniture/barrel.jpg",
+      "new": "images/furniture/barrel1.jpg"
+    },
+    {
+      "old": "images/furniture/box.jpg",
+      "new": "images/furniture/crate1.jpg"
+    },
+    {
+      "old": "images/furniture/box2.jpg",
+      "new": "images/furniture/crate2.jpg"
+    },
+    {
+      "old": "images/furniture/biblio.jpg",
+      "new": "images/furniture/bookcase.jpg"
+    },
+    {
+      "old": "images/furniture/tableNight.jpg",
+      "new": "images/furniture/table.jpg"
+    },
+    {
+      "old": "images/furniture/desktop.jpg",
+      "new": "images/furniture/desk.jpg"
+    },
+    {
+      "old": "images/furniture/column01.jpg",
+      "new": "images/furniture/stoneColumn1.jpg"
+    },
+    {
+      "old": "images/furniture/column02.jpg",
+      "new": "images/furniture/stoneColumn2.jpg"
+    },
+    {
+      "old": "images/furniture/brol.jpg",
+      "new": "images/furniture/clutter1.jpg"
+    },
+    {
+      "old": "images/furniture/wallBrol.jpg",
+      "new": "images/furniture/clutter2.jpg"
+    },
+    {
+      "old": "images/misc/bell.jpg",
+      "new": "images/misc/bell1.jpg"
+    },
+    {
+      "old": "images/misc/mine.jpg",
+      "new": "images/misc/landmine.jpg"
+    },
+    {
+      "old": "images/misc/trap.jpg",
+      "new": "images/misc/amzasTrap.jpg"
+    },
+    {
+      "old": "images/misc/fosse01.jpg",
+      "new": "images/misc/spikePit1.jpg"
+    },
+    {
+      "old": "images/misc/fosse02.jpg",
+      "new": "images/misc/spikePit2.jpg"
+    },
+    {
+      "old": "images/misc/fosse03.jpg",
+      "new": "images/misc/spikePit3.jpg"
+    },
+    {
+      "old": "images/misc/fosse04.jpg",
+      "new": "images/misc/spikePit4.jpg"
+    },
+    {
+      "old": "images/misc/fosse05.jpg",
+      "new": "images/misc/spikePit5.jpg"
+    },
+    {
+      "old": "images/misc/objective.jpg",
+      "new": "images/misc/presenceExclaim.jpg"
+    },
+    {
+      "old": "images/misc/nr1.jpg",
+      "new": "images/misc/presence1.jpg"
+    },
+    {
+      "old": "images/misc/nr2.jpg",
+      "new": "images/misc/presence2.jpg"
+    },
+    {
+      "old": "images/misc/nr3.jpg",
+      "new": "images/misc/presence3.jpg"
+    },
+    {
+      "old": "images/misc/nr4.jpg",
+      "new": "images/misc/presence4.jpg"
+    },
+    {
+      "old": "images/misc/nr5.jpg",
+      "new": "images/misc/presence5.jpg"
+    },
+    {
+      "old": "images/misc/nr6.jpg",
+      "new": "images/misc/presence6.jpg"
+    },
+    {
+      "old": "images/misc/skull01.jpg",
+      "new": "images/misc/spectralSkull1.jpg"
+    },
+    {
+      "old": "images/misc/skull02.jpg",
+      "new": "images/misc/spectralSkull2.jpg"
+    },
+    {
+      "old": "images/misc/skull03.jpg",
+      "new": "images/misc/spectralSkull3.jpg"
+    },
+    {
+      "old": "images/misc/hostile_chicken_1.jpg",
+      "new": "images/misc/chicken.jpg"
+    },
+    {
+      "old": "images/misc/fairy.jpg",
+      "new": "images/misc/syleTheFairy.jpg"
+    },
+    {
+      "old": "images/entrancepatrolarrows/orcSymbol.jpg",
+      "new": "images/entrancepatrolarrows/heroEntry.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_guard_1.jpg",
+      "new": "images/enemies/guard1.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_guard_2.jpg",
+      "new": "images/enemies/guard2.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_knight_1.jpg",
+      "new": "images/enemies/knight1.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_officer_1.jpg",
+      "new": "images/enemies/officer1.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_peasant_1.jpg",
+      "new": "images/enemies/peasant1.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_peasant_2.jpg",
+      "new": "images/enemies/peasant2.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_peasant_3.jpg",
+      "new": "images/enemies/peasant3.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_soldier_1.jpg",
+      "new": "images/enemies/soldier1.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_soldier_2.jpg",
+      "new": "images/enemies/soldier2.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_soldier_3.jpg",
+      "new": "images/enemies/soldier3.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_dog_1.jpg",
+      "new": "images/enemies/warDog1.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_dog_2.jpg",
+      "new": "images/enemies/warDog2.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_cockatrix_1.jpg",
+      "new": "images/enemies/cockatrix.jpg"
+    },
+    {
+      "old": "images/enemies/hostile_enchanter_1.jpg",
+      "new": "images/enemies/lothar.jpg"
+    },
+    {
+      "old": "images/enemies/elvenArcher.jpg",
+      "new": "images/enemies/archer.jpg"
+    },
+    {
+      "old": "images/enemies/cthulOrk.jpg",
+      "new": "images/enemies/cthulOrc.jpg"
+    },
+    {
+      "old": "images/entrancepatrolarrows/pathStartBlue.png",
+      "new": "images/entrancepatrolarrows/bluePathEntrance.png"
+    },
+    {
+      "old": "images/entrancepatrolarrows/pathStartRed.png",
+      "new": "images/entrancepatrolarrows/redPathEntrance.png"
+    },
+    {
+      "old": "images/entrancepatrolarrows/pathStartYellow.png",
+      "new": "images/entrancepatrolarrows/yellowPathEntrance.png"
+    },
+    {
+      "old": "images/entrancepatrolarrows/pathStartGreen.png",
+      "new": "images/entrancepatrolarrows/greenPathEntrance.png"
+    }
+  ]
+}

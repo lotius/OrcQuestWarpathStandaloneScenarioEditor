@@ -401,21 +401,45 @@ body[data-theme="light"] #mapOuter {
 
 .map-element-controls {
   position: absolute;
-  top: -18px;
-  right: 0;
-  font-size: 11px;
-  background: rgba(0, 0, 0, 0.7);
+  top: 2px;
+  right: 2px;
+  z-index: 6;
+  font-size: 12px;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.78);
   color: #fff;
-  padding: 0 4px;
-  border-radius: 4px 4px 0 0;
-  display: flex;
-  gap: 4px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  display: none;
+  gap: 6px;
   align-items: center;
+}
+
+.map-element:hover > .map-element-controls,
+.map-element.selected > .map-element-controls {
+  display: flex;
 }
 
 .map-ctrl-btn {
   cursor: pointer;
   padding: 0 2px;
+  user-select: none;
+}
+
+.map-ctrl-btn:hover {
+  color: #ffd700;
+}
+
+/* Small (1x1) pieces: the pill would cover the whole graphic, so shrink it and
+   float it just above the element instead of on top of it. */
+.map-element.small-element > .map-element-controls {
+  top: auto;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 2px;
+  padding: 1px 3px;
+  gap: 4px;
+  font-size: 10px;
 }
 
 #toolbox {
@@ -455,6 +479,10 @@ body[data-theme="light"] #mapOuter {
 }
 
 #toolboxSearch {
+  width: 100%;
+}
+
+.toolbox-expansion-filter {
   width: 100%;
 }
 
@@ -523,14 +551,24 @@ body[data-theme="light"] .toolbox-section {
 }
 
 .tool-element {
-  width: 40px;
-  height: 40px;
+  width: 56px;
   border: 1px solid #444;
   background: #111;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: grab;
+  padding: 2px;
+  gap: 2px;
+}
+
+.tool-thumb {
+  width: 100%;
+  height: 40px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  cursor: grab;
 }
 
 .tool-element img {
@@ -541,17 +579,29 @@ body[data-theme="light"] .toolbox-section {
 }
 
 .tool-element.tile-tool {
-  width: 54px;
+  width: 60px;
+}
+
+.tool-element.tile-tool .tool-thumb {
   height: 54px;
 }
 
+.tool-element.tile-used {
+  opacity: 0.32;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+
 .tool-label {
-  font-size: 11px;
+  font-size: 10px;
+  line-height: 1.15;
   text-align: center;
-  flex-basis: 100%;
-  margin-top: 4px;
-  opacity: 0.8;
+  width: 100%;
   color: var(--text);
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .small-input {

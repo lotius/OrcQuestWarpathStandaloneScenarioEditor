@@ -30,6 +30,9 @@
       <div class="header-action-group header-action-group-primary">
         <button id="btnNew">New</button>
         <div class="header-actions-divider" aria-hidden="true"></div>
+        <button id="btnUndo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button>
+        <button id="btnRedo" type="button" title="Redo (Ctrl+Y)" disabled>Redo</button>
+        <div class="header-actions-divider" aria-hidden="true"></div>
         <label class="file-input-label">
           Load JSON
           <input type="file" id="loadJsonInput" accept="application/json">
@@ -87,6 +90,14 @@
             <div class="toolbar-cell toolbar-cell-grid-buttons">
               <button id="btnApplyGridSize" type="button">Resize Grid</button>
               <button id="btnCompactMap" type="button">Compact Map</button>
+              <label class="toolbar-checkbox" title="Each physical map tile (e.g. 01A/01B) can only be placed once">
+                <input type="checkbox" id="enforceTileLimitsToggle">
+                Enforce tile limits
+              </label>
+              <label class="toolbar-checkbox" title="Block placing a component once its physical copies (from the game's component list) are all on the board">
+                <input type="checkbox" id="enforceComponentLimitsToggle">
+                Enforce component limits
+              </label>
             </div>
           </div>
 
@@ -102,6 +113,9 @@
           <div id="toolboxShell">
             <div id="toolboxControls">
               <input type="text" id="toolboxSearch" placeholder="Search tiles and pieces">
+              <select id="toolboxExpansionFilter" class="toolbox-expansion-filter" aria-label="Filter by expansion">
+                <option value="">All expansions</option>
+              </select>
               <div id="toolboxFilterBar"></div>
             </div>
             <div id="toolbox"></div>

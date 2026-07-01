@@ -6,6 +6,15 @@ const DEFAULT_GRID_COLS = 40;
 const DEFAULT_GRID_ROWS = 35;
 const PATROL_COLORS = ["Blue", "Yellow", "Red"];
 
+// Only directional assets may be rotated. Round tokens (enemies, heroes) and
+// misc pieces stay fixed.
+const ROTATABLE_CATEGORIES = new Set([
+  "maptiles",
+  "doorswalls",
+  "furniture",
+  "entrancepatrolarrows"
+]);
+
 let gridCols = DEFAULT_GRID_COLS;
 let gridRows = DEFAULT_GRID_ROWS;
 let cellSize = 30;
@@ -24,6 +33,7 @@ const dragState = {
 
 const toolboxState = {
   activeCategories: [],
+  activeExpansion: "",
   searchTerm: "",
   recentAssetIds: []
 };
@@ -31,6 +41,25 @@ const toolboxState = {
 let pendingResizeRequest = null;
 let toastTimeoutId = null;
 let additionalObjectiveCounter = 0;
+
+let enforceTileLimits = false;
+let usedTileKeysCache = new Set();
+
+let enforceComponentLimits = false;
+let usedComponentCountsCache = {};
+
+const HISTORY_LIMIT = 30;
+const COMMIT_DEBOUNCE_MS = 400;
+const AUTOSAVE_STORAGE_KEY = "orcquest.autosave.v1";
+const TILE_LIMITS_STORAGE_KEY = "orcquest.enforceTileLimits.v1";
+const COMPONENT_LIMITS_STORAGE_KEY = "orcquest.enforceComponentLimits.v1";
+
+const historyState = {
+  stack: [],
+  index: -1,
+  suspended: true,
+  commitTimer: null
+};
 
 function setZoomPercent(percent) {
   const clampedPercent = Math.max(50, Math.min(200, Math.round(percent)));
@@ -110,6 +139,335 @@ function toggleTheme() {
   updateThemeButton();
 }
 
+/* ----------------------------------------------------------------------------
+ * Undo / redo history + autosave
+ *
+ * The board state lives in the DOM, so each history entry is a full JSON
+ * snapshot produced by collectScenarioData(). Snapshots are deduped by string
+ * equality, which lets us trigger commits liberally (DOM observers, input
+ * events, Quill changes) without creating spurious undo steps. The whole stack
+ * is mirrored to localStorage so a refresh restores both the content and the
+ * remaining undo steps.
+ * ------------------------------------------------------------------------- */
+
+function snapshotScenario() {
+  return JSON.stringify(collectScenarioData());
+}
+
+function updateHistoryButtons() {
+  $("#btnUndo").prop("disabled", historyState.index <= 0);
+  $("#btnRedo").prop("disabled", historyState.index >= historyState.stack.length - 1);
+}
+
+function persistAutosave() {
+  try {
+    window.localStorage.setItem(AUTOSAVE_STORAGE_KEY, JSON.stringify({
+      schemaVersion: 1,
+      savedAt: Date.now(),
+      index: historyState.index,
+      stack: historyState.stack
+    }));
+  } catch (error) {
+    // localStorage may be full or unavailable (private mode); fail quietly.
+  }
+}
+
+function commitHistory() {
+  if (historyState.suspended) {
+    return;
+  }
+
+  const snap = snapshotScenario();
+  if (historyState.stack[historyState.index] === snap) {
+    return;
+  }
+
+  historyState.stack = historyState.stack.slice(0, historyState.index + 1);
+  historyState.stack.push(snap);
+
+  if (historyState.stack.length > HISTORY_LIMIT) {
+    historyState.stack.shift();
+  }
+
+  historyState.index = historyState.stack.length - 1;
+  persistAutosave();
+  updateHistoryButtons();
+}
+
+function scheduleCommit() {
+  if (historyState.suspended) {
+    return;
+  }
+
+  if (historyState.commitTimer) {
+    clearTimeout(historyState.commitTimer);
+  }
+
+  historyState.commitTimer = window.setTimeout(() => {
+    historyState.commitTimer = null;
+    commitHistory();
+  }, COMMIT_DEBOUNCE_MS);
+}
+
+function flushPendingCommit() {
+  if (historyState.commitTimer) {
+    clearTimeout(historyState.commitTimer);
+    historyState.commitTimer = null;
+    commitHistory();
+  }
+}
+
+function applyHistorySnapshot(snap) {
+  historyState.suspended = true;
+  try {
+    loadScenarioData(JSON.parse(snap));
+  } catch (error) {
+    console.error("Failed to restore history snapshot", error);
+  }
+
+  // Clear the guard on a macrotask so all MutationObserver microtasks from the
+  // rebuild have already been ignored.
+  window.setTimeout(() => {
+    historyState.suspended = false;
+    refreshTileLimitState();
+    updateHistoryButtons();
+  }, 0);
+}
+
+function undoHistory() {
+  flushPendingCommit();
+  if (historyState.index <= 0) {
+    return;
+  }
+
+  historyState.index -= 1;
+  applyHistorySnapshot(historyState.stack[historyState.index]);
+  persistAutosave();
+  updateHistoryButtons();
+  showToast("Undo", 1500);
+}
+
+function redoHistory() {
+  if (historyState.index >= historyState.stack.length - 1) {
+    return;
+  }
+
+  historyState.index += 1;
+  applyHistorySnapshot(historyState.stack[historyState.index]);
+  persistAutosave();
+  updateHistoryButtons();
+  showToast("Redo", 1500);
+}
+
+function seedHistory() {
+  historyState.stack = [snapshotScenario()];
+  historyState.index = 0;
+  historyState.suspended = false;
+  persistAutosave();
+  updateHistoryButtons();
+}
+
+function restoreAutosaveIfPresent() {
+  let saved = null;
+  try {
+    const raw = window.localStorage.getItem(AUTOSAVE_STORAGE_KEY);
+    if (raw) {
+      saved = JSON.parse(raw);
+    }
+  } catch (error) {
+    saved = null;
+  }
+
+  if (!saved || !Array.isArray(saved.stack) || !saved.stack.length) {
+    seedHistory();
+    return;
+  }
+
+  historyState.stack = saved.stack.slice(-HISTORY_LIMIT);
+  const fallbackIndex = historyState.stack.length - 1;
+  const savedIndex = Number.isInteger(saved.index) ? saved.index : fallbackIndex;
+  historyState.index = Math.min(Math.max(0, savedIndex), fallbackIndex);
+
+  applyHistorySnapshot(historyState.stack[historyState.index]);
+  updateHistoryButtons();
+  showToast("Restored your previous session. Use Undo to step back.", 6000);
+}
+
+function isTextEntryTarget(target) {
+  return !!$(target).closest('input, textarea, select, [contenteditable="true"], .ql-editor').length;
+}
+
+function setupChangeTracking() {
+  const mapObserverConfig = {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: [
+      "style", "class", "src", "alt",
+      "data-rotation", "data-grid-cols", "data-grid-rows",
+      "data-asset-id", "data-label"
+    ]
+  };
+
+  const structureObserverConfig = {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class"]
+  };
+
+  const observer = new MutationObserver(() => scheduleCommit());
+
+  ["mapElements", "pathGrid"].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) {
+      observer.observe(node, mapObserverConfig);
+    }
+  });
+
+  ["mainReserve", "patrolsContainer", "additionalObjectivesContainer"].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) {
+      observer.observe(node, structureObserverConfig);
+    }
+  });
+
+  // MutationObserver does not see typed input/select values, so track those too.
+  $(document).on(
+    "input change",
+    "#scenarioTitle, #scenarioTitleModal, #mainObjectiveTitle, #rightPanel input, #rightPanel select, #additionalObjectivesContainer input",
+    scheduleCommit
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * Physical map-tile identity, flipping, and placement limits
+ *
+ * Map tiles are double-sided: 01A and 01B are the same physical tile, so are
+ * any rotated graphic variants (e.g. 12B_90). The physical identity is the
+ * leading number. When "Enforce tile limits" is on, each number can be on the
+ * board only once, and already-used tiles are dimmed in the picker.
+ * ------------------------------------------------------------------------- */
+
+function getPhysicalTileKey(assetId) {
+  const match = /^maptiles\/(\d+)[A-Z]/i.exec(assetId || "");
+  return match ? match[1] : null;
+}
+
+function getFlipSiblingAsset(assetId) {
+  const match = /^maptiles\/(\d+)([A-Za-z])(.*)$/.exec(assetId || "");
+  if (!match) {
+    return null;
+  }
+
+  const number = match[1];
+  const side = match[2].toUpperCase();
+  const suffix = match[3] || "";
+  const otherSide = side === "A" ? "B" : "A";
+
+  const candidates = [
+    "maptiles/" + number + otherSide + suffix,
+    "maptiles/" + number + otherSide
+  ];
+
+  for (const candidateId of candidates) {
+    const asset = findAssetById(candidateId);
+    if (asset) {
+      return asset;
+    }
+  }
+
+  return null;
+}
+
+function getUsedPhysicalTileKeys(excludeEl) {
+  const used = new Set();
+
+  $("#mapElements .map-element").each(function () {
+    if (excludeEl && this === excludeEl) {
+      return;
+    }
+
+    const key = getPhysicalTileKey($(this).attr("data-asset-id"));
+    if (key) {
+      used.add(key);
+    }
+  });
+
+  return used;
+}
+
+/* Component (piece) placement limits -------------------------------------------
+ * Non-tile assets carry a `limit` (physical copies in the game) and a
+ * `limitGroup` (assets that share one physical pool, e.g. a door's open/closed
+ * faces or multiple copies of one enemy) from the Excel-derived manifest. When
+ * "Enforce component limits" is on, once a group's placed count hits its limit
+ * the remaining copies are dimmed in the dock and blocked from being dropped.
+ * ---------------------------------------------------------------------------- */
+
+function getAssetLimitGroup(assetId) {
+  const asset = findAssetById(assetId);
+  if (!asset || asset.limit == null || !asset.limitGroup) {
+    return null;
+  }
+  return { group: asset.limitGroup, limit: asset.limit };
+}
+
+function getUsedComponentCounts(excludeEl) {
+  const counts = {};
+  $("#mapElements .map-element").each(function () {
+    if (excludeEl && this === excludeEl) {
+      return;
+    }
+    const info = getAssetLimitGroup($(this).attr("data-asset-id"));
+    if (info) {
+      counts[info.group] = (counts[info.group] || 0) + 1;
+    }
+  });
+  return counts;
+}
+
+function isComponentAtLimit(assetId, counts) {
+  const info = getAssetLimitGroup(assetId);
+  if (!info) {
+    return false;
+  }
+  const used = (counts || usedComponentCountsCache)[info.group] || 0;
+  return used >= info.limit;
+}
+
+// Recompute both limit caches and re-render the dock. Named for tiles
+// historically; it now refreshes component limits too.
+function refreshTileLimitState() {
+  usedTileKeysCache = enforceTileLimits ? getUsedPhysicalTileKeys() : new Set();
+  usedComponentCountsCache = enforceComponentLimits ? getUsedComponentCounts() : {};
+  refreshToolbox();
+}
+
+function flipMapElement($el) {
+  if ($el.attr("data-type") !== "tile") {
+    return;
+  }
+
+  const sibling = getFlipSiblingAsset($el.attr("data-asset-id"));
+  if (!sibling) {
+    showToast("No flip side is available for this tile.", 2500);
+    return;
+  }
+
+  const $img = $el.find("img").first();
+  $img.attr("src", sibling.src);
+  $img.attr("alt", sibling.label);
+  $img.attr("title", sibling.label);
+
+  $el.attr("data-asset-id", sibling.id);
+  $el.attr("data-label", sibling.label);
+  $el.attr("data-category", sibling.category);
+
+  // Same physical tile, so footprint and rotation are preserved as-is.
+  updateElementImageTransform($el);
+}
+
 function initEditor(id) {
   const toolbarOptions = [
     ["bold", "italic", "underline"],
@@ -121,6 +479,12 @@ function initEditor(id) {
   editors[id] = new Quill("#" + id, {
     theme: "snow",
     modules: { toolbar: toolbarOptions }
+  });
+
+  editors[id].on("text-change", function (delta, oldDelta, source) {
+    if (source === "user") {
+      scheduleCommit();
+    }
   });
 }
 
@@ -240,7 +604,28 @@ function getAssetsForCategory(categoryKey) {
 
 function resetToolboxFilters() {
   toolboxState.activeCategories = [];
+  toolboxState.activeExpansion = "";
   toolboxState.searchTerm = "";
+}
+
+function populateExpansionFilter() {
+  const $select = $("#toolboxExpansionFilter");
+  if (!$select.length) {
+    return;
+  }
+
+  const expansions = Array.isArray(assetManifest.expansions) ? assetManifest.expansions : [];
+  // Only offer expansions that actually have at least one toolbox asset tagged.
+  const present = expansions.filter((exp) =>
+    assetManifest.assets.some((asset) => asset.includeInToolbox && asset.expansion === exp)
+  );
+
+  $select.empty();
+  $select.append('<option value="">All expansions</option>');
+  present.forEach((exp) => {
+    $select.append($('<option></option>').attr("value", exp).text(exp));
+  });
+  $select.val(toolboxState.activeExpansion);
 }
 
 function isAllCategoriesSelected() {
@@ -276,6 +661,10 @@ function assetMatchesToolboxFilters(asset) {
     return false;
   }
 
+  if (toolboxState.activeExpansion && asset.expansion !== toolboxState.activeExpansion) {
+    return false;
+  }
+
   return assetMatchesSearchTerm(asset);
 }
 
@@ -285,7 +674,11 @@ function createToolElement(asset) {
     $tool.addClass("tile-tool");
   }
 
-  $tool.attr("title", asset.label + " (" + asset.gridCols + "x" + asset.gridRows + ")");
+  // Prefer the canonical component name (e.g. "Simple Door (Closed)") over the
+  // filename-derived label for anything the manifest could match.
+  const displayName = asset.canonicalName || asset.label;
+
+  $tool.attr("title", displayName + " (" + asset.gridCols + "x" + asset.gridRows + ")");
   $tool.attr("data-type", asset.type);
   $tool.attr("data-width", asset.width);
   $tool.attr("data-height", asset.height);
@@ -293,12 +686,35 @@ function createToolElement(asset) {
   $tool.attr("data-grid-rows", asset.gridRows);
   $tool.attr("data-asset-id", asset.id);
   $tool.attr("data-category", asset.category);
-  $tool.attr("data-label", asset.label);
+  $tool.attr("data-label", displayName);
 
+  const $thumb = $('<div class="tool-thumb"></div>');
   const $img = $("<img>");
   $img.attr("src", asset.src);
-  $img.attr("alt", asset.label);
-  $tool.append($img);
+  $img.attr("alt", displayName);
+  $thumb.append($img);
+  $tool.append($thumb);
+
+  const $label = $('<div class="tool-label"></div>').text(displayName);
+  $tool.append($label);
+
+  if (enforceTileLimits && asset.type === "tile") {
+    const key = getPhysicalTileKey(asset.id);
+    if (key && usedTileKeysCache.has(key)) {
+      $tool.addClass("tile-used");
+      $tool.attr("title", displayName + " - already placed (tile limit on)");
+    }
+  }
+
+  // Component limits also cover tiles: a tile face shares its physical-tile
+  // limitGroup with its flip side, so placing 01A marks 01B unavailable too.
+  if (enforceComponentLimits && isComponentAtLimit(asset.id, usedComponentCountsCache)) {
+    $tool.addClass("tile-used");
+    const msg = asset.type === "tile"
+      ? displayName + " - this tile or its flip side is already placed"
+      : displayName + " - limit reached (" + asset.limit + ")";
+    $tool.attr("title", msg);
+  }
 
   return $tool;
 }
@@ -396,6 +812,8 @@ function renderToolboxSections() {
 }
 
 function renderToolbox() {
+  usedTileKeysCache = enforceTileLimits ? getUsedPhysicalTileKeys() : new Set();
+  usedComponentCountsCache = enforceComponentLimits ? getUsedComponentCounts() : {};
   renderToolboxFilters();
   renderToolboxSections();
 }
@@ -417,7 +835,7 @@ function refreshToolbox() {
 }
 
 function initToolboxDraggable() {
-  $(".tool-element").draggable({
+  $(".tool-element:not(.tile-used)").draggable({
     helper: "clone",
     appendTo: "body",
     zIndex: 10000
@@ -1011,6 +1429,11 @@ function finalizeDragPosition() {
   }
 }
 
+function updateElementSizeClass($el) {
+  const { cols, rows } = getElementGridSize($el);
+  $el.toggleClass("small-element", cols <= 1 && rows <= 1);
+}
+
 function applyElementFootprint($el, cols, rows) {
   $el.attr("data-grid-cols", cols);
   $el.attr("data-grid-rows", rows);
@@ -1018,6 +1441,7 @@ function applyElementFootprint($el, cols, rows) {
     width: cols * cellSize + "px",
     height: rows * cellSize + "px"
   });
+  updateElementSizeClass($el);
 }
 
 function updateElementImageTransform($el) {
@@ -1037,7 +1461,21 @@ function updateElementImageTransform($el) {
   });
 }
 
+function isRotatableElement($el) {
+  const category = $el.attr("data-category");
+  if (category) {
+    return ROTATABLE_CATEGORIES.has(category);
+  }
+
+  // Legacy elements saved without a category: fall back to tile type.
+  return $el.attr("data-type") === "tile";
+}
+
 function rotateMapElement($el) {
+  if (!isRotatableElement($el)) {
+    return;
+  }
+
   const currentRotation = parseInt($el.attr("data-rotation") || "0", 10);
   const nextRotation = (currentRotation + 90) % 360;
   const pos = getMapElementPosition($el);
@@ -1186,7 +1624,17 @@ function makeMapElement(type, imgSrc, left, top, width, height, rotation, metada
   $el.append($img);
 
   const $controls = $('<div class="map-element-controls"></div>');
-  const $deleteButton = $('<span class="map-ctrl-btn" title="Delete">X</span>');
+
+  if (type === "tile" && getFlipSiblingAsset(metadata.assetId)) {
+    const $flipButton = $('<span class="map-ctrl-btn" title="Flip to other side (F)">&#8646;</span>');
+    $flipButton.on("click", function (event) {
+      event.stopPropagation();
+      flipMapElement($el);
+    });
+    $controls.append($flipButton);
+  }
+
+  const $deleteButton = $('<span class="map-ctrl-btn" title="Delete (Del)">X</span>');
   $controls.append($deleteButton);
   $el.append($controls);
 
@@ -1198,11 +1646,16 @@ function makeMapElement(type, imgSrc, left, top, width, height, rotation, metada
     }
 
     $el.remove();
+
+    if (enforceTileLimits || enforceComponentLimits) {
+      refreshTileLimitState();
+    }
   });
 
   attachCustomDrag($el);
   $("#mapElements").append($el);
   updateElementImageTransform($el);
+  updateElementSizeClass($el);
   return $el;
 }
 
@@ -1552,6 +2005,10 @@ function handleLoadJson(file) {
     try {
       const data = JSON.parse(event.target.result);
       loadScenarioData(data);
+      if (enforceTileLimits || enforceComponentLimits) {
+        refreshTileLimitState();
+      }
+      commitHistory();
     } catch (error) {
       alert("Failed to parse JSON: " + error);
     }
@@ -1861,6 +2318,24 @@ $(function () {
       const assetGridCols = parseInt(ui.draggable.data("gridCols") || "0", 10) || null;
       const assetGridRows = parseInt(ui.draggable.data("gridRows") || "0", 10) || null;
 
+      if (enforceTileLimits && type === "tile") {
+        const tileKey = getPhysicalTileKey(assetId);
+        if (tileKey && getUsedPhysicalTileKeys().has(tileKey)) {
+          showToast("Tile " + tileKey + " is already placed (tile limit on).", 3000);
+          return;
+        }
+      }
+
+      if (enforceComponentLimits && isComponentAtLimit(assetId, getUsedComponentCounts())) {
+        const asset = findAssetById(assetId);
+        const name = (asset && (asset.canonicalName || asset.label)) || label || "This component";
+        const msg = type === "tile"
+          ? "This tile or its flip side is already placed (component limits on)."
+          : name + " limit reached (" + (asset ? asset.limit : "") + " available).";
+        showToast(msg, 3000);
+        return;
+      }
+
       const helperOffset = ui.helper?.offset() || ui.offset || { left: 0, top: 0 };
       const fallbackClientPoint = {
         x: helperOffset.left + (ui.helper?.outerWidth() || 0) / 2 - window.pageXOffset,
@@ -1923,6 +2398,27 @@ $(function () {
   });
 
   $(document).on("keydown", function (event) {
+    const key = (event.key || "").toLowerCase();
+    const ctrl = event.ctrlKey || event.metaKey;
+
+    if (ctrl && key === "z" && !event.shiftKey) {
+      if (isTextEntryTarget(event.target)) {
+        return;
+      }
+      event.preventDefault();
+      undoHistory();
+      return;
+    }
+
+    if (ctrl && (key === "y" || (key === "z" && event.shiftKey))) {
+      if (isTextEntryTarget(event.target)) {
+        return;
+      }
+      event.preventDefault();
+      redoHistory();
+      return;
+    }
+
     if (event.key === "Escape") {
       closeQuestInfo();
       closeManual();
@@ -1930,6 +2426,33 @@ $(function () {
         cancelGridResizePrompt();
       }
       clearSelection();
+      return;
+    }
+
+    if (isTextEntryTarget(event.target)) {
+      return;
+    }
+
+    if ((event.key === "Delete" || event.key === "Backspace") && selectedElement) {
+      event.preventDefault();
+      const $removed = selectedElement;
+      clearSelection();
+      $removed.remove();
+      if (enforceTileLimits || enforceComponentLimits) {
+        refreshTileLimitState();
+      }
+      return;
+    }
+
+    if (key === "f" && selectedElement) {
+      event.preventDefault();
+      flipMapElement(selectedElement);
+      return;
+    }
+
+    if (key === "r" && selectedElement) {
+      event.preventDefault();
+      rotateMapElement(selectedElement);
     }
   });
 
@@ -1960,6 +2483,38 @@ $(function () {
     }
 
     newScenario();
+    if (enforceTileLimits || enforceComponentLimits) {
+      refreshTileLimitState();
+    }
+    commitHistory();
+  });
+
+  $("#btnUndo").on("click", undoHistory);
+  $("#btnRedo").on("click", redoHistory);
+
+  $("#enforceTileLimitsToggle").on("change", function () {
+    enforceTileLimits = $(this).prop("checked");
+    try {
+      window.localStorage.setItem(TILE_LIMITS_STORAGE_KEY, enforceTileLimits ? "1" : "0");
+    } catch (error) {
+      // ignore storage failures
+    }
+    refreshTileLimitState();
+  });
+
+  $("#enforceComponentLimitsToggle").on("change", function () {
+    enforceComponentLimits = $(this).prop("checked");
+    try {
+      window.localStorage.setItem(COMPONENT_LIMITS_STORAGE_KEY, enforceComponentLimits ? "1" : "0");
+    } catch (error) {
+      // ignore storage failures
+    }
+    refreshTileLimitState();
+  });
+
+  $("#toolboxExpansionFilter").on("change", function () {
+    toolboxState.activeExpansion = $(this).val() || "";
+    refreshToolbox();
   });
 
   $("#btnSaveJson").on("click", function () {
@@ -1987,8 +2542,27 @@ $(function () {
 
   $("#btnDownloadPdf").on("click", generateScenarioPdf);
 
+  try {
+    enforceTileLimits = window.localStorage.getItem(TILE_LIMITS_STORAGE_KEY) === "1";
+  } catch (error) {
+    enforceTileLimits = false;
+  }
+  $("#enforceTileLimitsToggle").prop("checked", enforceTileLimits);
+
+  try {
+    enforceComponentLimits = window.localStorage.getItem(COMPONENT_LIMITS_STORAGE_KEY) === "1";
+  } catch (error) {
+    enforceComponentLimits = false;
+  }
+  $("#enforceComponentLimitsToggle").prop("checked", enforceComponentLimits);
+
+  populateExpansionFilter();
+
   updateGridSizeInputs();
   applyCellSize();
   newScenario();
+  setupChangeTracking();
+  restoreAutosaveIfPresent();
+  refreshTileLimitState();
   window.requestAnimationFrame(fitInitialZoomToWorkspace);
 });

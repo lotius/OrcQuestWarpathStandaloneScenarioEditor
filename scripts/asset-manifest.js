@@ -23,7 +23,7 @@ window.ORCQUEST_ASSETS = {
                            "type":  "piece",
                            "includeInToolbox":  true,
                            "order":  30,
-                           "assetCount":  9
+                           "assetCount":  5
                        },
                        {
                            "key":  "furniture",
@@ -66,14 +66,27 @@ window.ORCQUEST_ASSETS = {
                            "assetCount":  32
                        }
                    ],
+    "expansions":  [
+                       "Corebox",
+                       "Beast in the Woods",
+                       "Sewer Fever",
+                       "Blood for Blood",
+                       "Elven Vestiges",
+                       "Royal Mines",
+                       "Death Crypt",
+                       "Wings \u0026 Claws",
+                       "Greedy \u0026 Doomed",
+                       "PorkQuest",
+                       "Hero Box"
+                   ],
     "assets":  [
                    {
-                       "id":  "doorswalls/door",
+                       "id":  "doorswalls/destroyedDoor",
                        "category":  "doorswalls",
                        "categoryLabel":  "Doors \u0026 Walls",
-                       "label":  "door",
-                       "filename":  "door.jpg",
-                       "src":  "images/doorswalls/door.jpg",
+                       "label":  "destroyed Door",
+                       "filename":  "destroyedDoor.jpg",
+                       "src":  "images/doorswalls/destroyedDoor.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -81,15 +94,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Destroyed Door / Wall",
+                       "limit":  10,
+                       "limitGroup":  "destroyedDoorWall"
                    },
                    {
-                       "id":  "doorswalls/doorBroke",
+                       "id":  "doorswalls/destroyedWall",
                        "category":  "doorswalls",
                        "categoryLabel":  "Doors \u0026 Walls",
-                       "label":  "door Broke",
-                       "filename":  "doorBroke.jpg",
-                       "src":  "images/doorswalls/doorBroke.jpg",
+                       "label":  "destroyed Wall",
+                       "filename":  "destroyedWall.jpg",
+                       "src":  "images/doorswalls/destroyedWall.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -97,31 +114,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Destroyed Door / Wall",
+                       "limit":  10,
+                       "limitGroup":  "destroyedDoorWall"
                    },
                    {
-                       "id":  "doorswalls/doorOpen",
+                       "id":  "doorswalls/doubleDoorClosed",
                        "category":  "doorswalls",
                        "categoryLabel":  "Doors \u0026 Walls",
-                       "label":  "door Open",
-                       "filename":  "doorOpen.jpg",
-                       "src":  "images/doorswalls/doorOpen.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  78,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "doorswalls/doubleDoor",
-                       "category":  "doorswalls",
-                       "categoryLabel":  "Doors \u0026 Walls",
-                       "label":  "double Door",
-                       "filename":  "doubleDoor.jpg",
-                       "src":  "images/doorswalls/doubleDoor.jpg",
+                       "label":  "double Door Closed",
+                       "filename":  "doubleDoorClosed.jpg",
+                       "src":  "images/doorswalls/doubleDoorClosed.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -129,7 +134,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  3,
                        "width":  30,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Double Door (Closed)",
+                       "limit":  2,
+                       "limitGroup":  "doubleDoor"
                    },
                    {
                        "id":  "doorswalls/doubleDoorOpen",
@@ -145,15 +154,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  3,
                        "width":  30,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Double Door (Open)",
+                       "limit":  2,
+                       "limitGroup":  "doubleDoor"
                    },
                    {
-                       "id":  "doorswalls/strongDoor",
+                       "id":  "doorswalls/reinforcedDoorClosed",
                        "category":  "doorswalls",
                        "categoryLabel":  "Doors \u0026 Walls",
-                       "label":  "strong Door",
-                       "filename":  "strongDoor.jpg",
-                       "src":  "images/doorswalls/strongDoor.jpg",
+                       "label":  "reinforced Door Closed",
+                       "filename":  "reinforcedDoorClosed.jpg",
+                       "src":  "images/doorswalls/reinforcedDoorClosed.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -161,15 +174,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Reinforced Door (Closed)",
+                       "limit":  2,
+                       "limitGroup":  "reinforcedDoor"
                    },
                    {
-                       "id":  "doorswalls/strongDoorOpen",
+                       "id":  "doorswalls/reinforcedDoorOpen",
                        "category":  "doorswalls",
                        "categoryLabel":  "Doors \u0026 Walls",
-                       "label":  "strong Door Open",
-                       "filename":  "strongDoorOpen.jpg",
-                       "src":  "images/doorswalls/strongDoorOpen.jpg",
+                       "label":  "reinforced Door Open",
+                       "filename":  "reinforcedDoorOpen.jpg",
+                       "src":  "images/doorswalls/reinforcedDoorOpen.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -177,15 +194,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Reinforced Door (Open)",
+                       "limit":  2,
+                       "limitGroup":  "reinforcedDoor"
                    },
                    {
-                       "id":  "doorswalls/wallBroke",
+                       "id":  "doorswalls/simpleDoorClosed",
                        "category":  "doorswalls",
                        "categoryLabel":  "Doors \u0026 Walls",
-                       "label":  "wall Broke",
-                       "filename":  "wallBroke.jpg",
-                       "src":  "images/doorswalls/wallBroke.jpg",
+                       "label":  "simple Door Closed",
+                       "filename":  "simpleDoorClosed.jpg",
+                       "src":  "images/doorswalls/simpleDoorClosed.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -193,7 +214,51 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Simple Door (Closed)",
+                       "limit":  12,
+                       "limitGroup":  "simpleDoor"
+                   },
+                   {
+                       "id":  "doorswalls/simpleDoorOpen",
+                       "category":  "doorswalls",
+                       "categoryLabel":  "Doors \u0026 Walls",
+                       "label":  "simple Door Open",
+                       "filename":  "simpleDoorOpen.jpg",
+                       "src":  "images/doorswalls/simpleDoorOpen.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  78,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Simple Door (Open)",
+                       "limit":  12,
+                       "limitGroup":  "simpleDoor"
+                   },
+                   {
+                       "id":  "enemies/archer",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "archer",
+                       "filename":  "archer.jpg",
+                       "src":  "images/enemies/archer.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  "Archer",
+                       "limit":  8,
+                       "limitGroup":  "archer"
                    },
                    {
                        "id":  "enemies/barbarian",
@@ -209,7 +274,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/barbarian02",
@@ -225,7 +294,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/boarRed",
@@ -241,15 +314,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
-                       "id":  "enemies/cthulOrk",
+                       "id":  "enemies/cockatrix",
                        "category":  "enemies",
                        "categoryLabel":  "Enemies",
-                       "label":  "cthul Ork",
-                       "filename":  "cthulOrk.jpg",
-                       "src":  "images/enemies/cthulOrk.jpg",
+                       "label":  "cockatrix",
+                       "filename":  "cockatrix.jpg",
+                       "src":  "images/enemies/cockatrix.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -257,7 +334,31 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Cockatrix",
+                       "limit":  1,
+                       "limitGroup":  "cockatrix"
+                   },
+                   {
+                       "id":  "enemies/cthulOrc",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "cthul Orc",
+                       "filename":  "cthulOrc.jpg",
+                       "src":  "images/enemies/cthulOrc.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Greedy \u0026 Doomed",
+                       "canonicalName":  "Cthul\u0027Orc",
+                       "limit":  1,
+                       "limitGroup":  "cthulOrc"
                    },
                    {
                        "id":  "enemies/demon",
@@ -273,7 +374,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/dwarf01",
@@ -289,7 +394,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/dwarf01Red",
@@ -305,7 +414,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/dwarf02",
@@ -321,7 +434,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/dwarf03",
@@ -337,23 +454,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/elvenArcher",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "elven Archer",
-                       "filename":  "elvenArcher.jpg",
-                       "src":  "images/enemies/elvenArcher.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/elvenKing",
@@ -369,7 +474,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/elvenSomething",
@@ -385,7 +494,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/elvenWtf",
@@ -401,7 +514,51 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "enemies/guard1",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "guard1",
+                       "filename":  "guard1.jpg",
+                       "src":  "images/enemies/guard1.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Guard",
+                       "limit":  6,
+                       "limitGroup":  "guard"
+                   },
+                   {
+                       "id":  "enemies/guard2",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "guard2",
+                       "filename":  "guard2.jpg",
+                       "src":  "images/enemies/guard2.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Guard",
+                       "limit":  6,
+                       "limitGroup":  "guard"
                    },
                    {
                        "id":  "enemies/helloooo",
@@ -417,231 +574,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_cockatrix_1",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile cockatrix 1",
-                       "filename":  "hostile_cockatrix_1.jpg",
-                       "src":  "images/enemies/hostile_cockatrix_1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_dog_1",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile dog 1",
-                       "filename":  "hostile_dog_1.jpg",
-                       "src":  "images/enemies/hostile_dog_1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_dog_2",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile dog 2",
-                       "filename":  "hostile_dog_2.jpg",
-                       "src":  "images/enemies/hostile_dog_2.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_enchanter_1",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile enchanter 1",
-                       "filename":  "hostile_enchanter_1.jpg",
-                       "src":  "images/enemies/hostile_enchanter_1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_guard_1",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile guard 1",
-                       "filename":  "hostile_guard_1.jpg",
-                       "src":  "images/enemies/hostile_guard_1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_guard_2",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile guard 2",
-                       "filename":  "hostile_guard_2.jpg",
-                       "src":  "images/enemies/hostile_guard_2.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_knight_1",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile knight 1",
-                       "filename":  "hostile_knight_1.jpg",
-                       "src":  "images/enemies/hostile_knight_1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_officer_1",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile officer 1",
-                       "filename":  "hostile_officer_1.jpg",
-                       "src":  "images/enemies/hostile_officer_1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_peasant_1",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile peasant 1",
-                       "filename":  "hostile_peasant_1.jpg",
-                       "src":  "images/enemies/hostile_peasant_1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_peasant_2",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile peasant 2",
-                       "filename":  "hostile_peasant_2.jpg",
-                       "src":  "images/enemies/hostile_peasant_2.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_peasant_3",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile peasant 3",
-                       "filename":  "hostile_peasant_3.jpg",
-                       "src":  "images/enemies/hostile_peasant_3.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_soldier_1",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile soldier 1",
-                       "filename":  "hostile_soldier_1.jpg",
-                       "src":  "images/enemies/hostile_soldier_1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_soldier_2",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile soldier 2",
-                       "filename":  "hostile_soldier_2.jpg",
-                       "src":  "images/enemies/hostile_soldier_2.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "enemies/hostile_soldier_3",
-                       "category":  "enemies",
-                       "categoryLabel":  "Enemies",
-                       "label":  "hostile soldier 3",
-                       "filename":  "hostile_soldier_3.jpg",
-                       "src":  "images/enemies/hostile_soldier_3.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/hostile_special_1",
@@ -657,7 +594,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/hyena",
@@ -673,7 +614,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/hyena02",
@@ -689,7 +634,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/hyena3",
@@ -705,7 +654,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/kingMen",
@@ -721,7 +674,31 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "enemies/knight1",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "knight1",
+                       "filename":  "knight1.jpg",
+                       "src":  "images/enemies/knight1.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Knight",
+                       "limit":  4,
+                       "limitGroup":  "knight"
                    },
                    {
                        "id":  "enemies/lizard",
@@ -737,7 +714,51 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "enemies/lothar",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "lothar",
+                       "filename":  "lothar.jpg",
+                       "src":  "images/enemies/lothar.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Lothar - The Enchanter",
+                       "limit":  1,
+                       "limitGroup":  "lothar"
+                   },
+                   {
+                       "id":  "enemies/officer1",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "officer1",
+                       "filename":  "officer1.jpg",
+                       "src":  "images/enemies/officer1.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Officer",
+                       "limit":  2,
+                       "limitGroup":  "officer"
                    },
                    {
                        "id":  "enemies/ogre",
@@ -753,7 +774,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  "Ogre",
+                       "limit":  2,
+                       "limitGroup":  "ogre"
                    },
                    {
                        "id":  "enemies/ogreGrisRed",
@@ -769,7 +794,71 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "enemies/peasant1",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "peasant1",
+                       "filename":  "peasant1.jpg",
+                       "src":  "images/enemies/peasant1.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Peasant",
+                       "limit":  8,
+                       "limitGroup":  "peasant"
+                   },
+                   {
+                       "id":  "enemies/peasant2",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "peasant2",
+                       "filename":  "peasant2.jpg",
+                       "src":  "images/enemies/peasant2.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Peasant",
+                       "limit":  8,
+                       "limitGroup":  "peasant"
+                   },
+                   {
+                       "id":  "enemies/peasant3",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "peasant3",
+                       "filename":  "peasant3.jpg",
+                       "src":  "images/enemies/peasant3.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Peasant",
+                       "limit":  8,
+                       "limitGroup":  "peasant"
                    },
                    {
                        "id":  "enemies/pigmenChiefRed",
@@ -785,7 +874,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/pigMenRed",
@@ -801,7 +894,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/pigSoldierRed",
@@ -817,7 +914,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/rat01",
@@ -833,7 +934,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/rat02",
@@ -849,7 +954,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/rat03",
@@ -865,7 +974,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/rat04",
@@ -881,7 +994,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/rat05",
@@ -897,7 +1014,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/rat06",
@@ -913,7 +1034,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/skeleton",
@@ -929,7 +1054,71 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  "Skeleton",
+                       "limit":  8,
+                       "limitGroup":  "skeleton"
+                   },
+                   {
+                       "id":  "enemies/soldier1",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "soldier1",
+                       "filename":  "soldier1.jpg",
+                       "src":  "images/enemies/soldier1.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Soldier",
+                       "limit":  8,
+                       "limitGroup":  "soldier"
+                   },
+                   {
+                       "id":  "enemies/soldier2",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "soldier2",
+                       "filename":  "soldier2.jpg",
+                       "src":  "images/enemies/soldier2.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Soldier",
+                       "limit":  8,
+                       "limitGroup":  "soldier"
+                   },
+                   {
+                       "id":  "enemies/soldier3",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "soldier3",
+                       "filename":  "soldier3.jpg",
+                       "src":  "images/enemies/soldier3.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Soldier",
+                       "limit":  8,
+                       "limitGroup":  "soldier"
                    },
                    {
                        "id":  "enemies/tentacles",
@@ -945,7 +1134,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/tentacles02",
@@ -961,7 +1154,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/tentacles03",
@@ -977,7 +1174,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/tentacles04",
@@ -993,7 +1194,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/tentacles05",
@@ -1009,7 +1214,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/tentacles06",
@@ -1025,7 +1234,51 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "enemies/warDog1",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "war Dog1",
+                       "filename":  "warDog1.jpg",
+                       "src":  "images/enemies/warDog1.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "War Dog",
+                       "limit":  4,
+                       "limitGroup":  "warDog"
+                   },
+                   {
+                       "id":  "enemies/warDog2",
+                       "category":  "enemies",
+                       "categoryLabel":  "Enemies",
+                       "label":  "war Dog2",
+                       "filename":  "warDog2.jpg",
+                       "src":  "images/enemies/warDog2.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "War Dog",
+                       "limit":  4,
+                       "limitGroup":  "warDog"
                    },
                    {
                        "id":  "enemies/wtf01",
@@ -1041,7 +1294,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "enemies/zombax",
@@ -1057,15 +1314,59 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
-                       "id":  "entrancepatrolarrows/orcSymbol",
+                       "id":  "entrancepatrolarrows/bluePathEntrance",
                        "category":  "entrancepatrolarrows",
                        "categoryLabel":  "Entrance \u0026 Patrol Arrows",
-                       "label":  "orc Symbol",
-                       "filename":  "orcSymbol.jpg",
-                       "src":  "images/entrancepatrolarrows/orcSymbol.jpg",
+                       "label":  "blue Path Entrance",
+                       "filename":  "bluePathEntrance.png",
+                       "src":  "images/entrancepatrolarrows/bluePathEntrance.png",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  247,
+                       "gridCols":  1,
+                       "gridRows":  2,
+                       "width":  30,
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Blue Path Entrance / Exit",
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "entrancepatrolarrows/greenPathEntrance",
+                       "category":  "entrancepatrolarrows",
+                       "categoryLabel":  "Entrance \u0026 Patrol Arrows",
+                       "label":  "green Path Entrance",
+                       "filename":  "greenPathEntrance.png",
+                       "src":  "images/entrancepatrolarrows/greenPathEntrance.png",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  247,
+                       "gridCols":  1,
+                       "gridRows":  2,
+                       "width":  30,
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Green Path Entrance / Exit",
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "entrancepatrolarrows/heroEntry",
+                       "category":  "entrancepatrolarrows",
+                       "categoryLabel":  "Entrance \u0026 Patrol Arrows",
+                       "label":  "hero Entry",
+                       "filename":  "heroEntry.jpg",
+                       "src":  "images/entrancepatrolarrows/heroEntry.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1073,15 +1374,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  2,
                        "width":  30,
-                       "height":  60
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Hero Entry / Exit",
+                       "limit":  2,
+                       "limitGroup":  "heroEntry"
                    },
                    {
-                       "id":  "entrancepatrolarrows/pathStartBlue",
+                       "id":  "entrancepatrolarrows/redPathEntrance",
                        "category":  "entrancepatrolarrows",
                        "categoryLabel":  "Entrance \u0026 Patrol Arrows",
-                       "label":  "path Start Blue",
-                       "filename":  "pathStartBlue.jpg",
-                       "src":  "images/entrancepatrolarrows/pathStartBlue.jpg",
+                       "label":  "red Path Entrance",
+                       "filename":  "redPathEntrance.png",
+                       "src":  "images/entrancepatrolarrows/redPathEntrance.png",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1089,15 +1394,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  2,
                        "width":  30,
-                       "height":  60
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Red Path Entrance / Exit",
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
-                       "id":  "entrancepatrolarrows/pathStartBlue",
+                       "id":  "entrancepatrolarrows/yellowPathEntrance",
                        "category":  "entrancepatrolarrows",
                        "categoryLabel":  "Entrance \u0026 Patrol Arrows",
-                       "label":  "path Start Blue",
-                       "filename":  "pathStartBlue.png",
-                       "src":  "images/entrancepatrolarrows/pathStartBlue.png",
+                       "label":  "yellow Path Entrance",
+                       "filename":  "yellowPathEntrance.png",
+                       "src":  "images/entrancepatrolarrows/yellowPathEntrance.png",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1105,111 +1414,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  2,
                        "width":  30,
-                       "height":  60
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Yellow Path Entrance / Exit",
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
-                       "id":  "entrancepatrolarrows/pathStartGreen",
-                       "category":  "entrancepatrolarrows",
-                       "categoryLabel":  "Entrance \u0026 Patrol Arrows",
-                       "label":  "path Start Green",
-                       "filename":  "pathStartGreen.jpg",
-                       "src":  "images/entrancepatrolarrows/pathStartGreen.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  247,
-                       "gridCols":  1,
-                       "gridRows":  2,
-                       "width":  30,
-                       "height":  60
-                   },
-                   {
-                       "id":  "entrancepatrolarrows/pathStartGreen",
-                       "category":  "entrancepatrolarrows",
-                       "categoryLabel":  "Entrance \u0026 Patrol Arrows",
-                       "label":  "path Start Green",
-                       "filename":  "pathStartGreen.png",
-                       "src":  "images/entrancepatrolarrows/pathStartGreen.png",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  247,
-                       "gridCols":  1,
-                       "gridRows":  2,
-                       "width":  30,
-                       "height":  60
-                   },
-                   {
-                       "id":  "entrancepatrolarrows/pathStartRed",
-                       "category":  "entrancepatrolarrows",
-                       "categoryLabel":  "Entrance \u0026 Patrol Arrows",
-                       "label":  "path Start Red",
-                       "filename":  "pathStartRed.jpg",
-                       "src":  "images/entrancepatrolarrows/pathStartRed.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  247,
-                       "gridCols":  1,
-                       "gridRows":  2,
-                       "width":  30,
-                       "height":  60
-                   },
-                   {
-                       "id":  "entrancepatrolarrows/pathStartRed",
-                       "category":  "entrancepatrolarrows",
-                       "categoryLabel":  "Entrance \u0026 Patrol Arrows",
-                       "label":  "path Start Red",
-                       "filename":  "pathStartRed.png",
-                       "src":  "images/entrancepatrolarrows/pathStartRed.png",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  247,
-                       "gridCols":  1,
-                       "gridRows":  2,
-                       "width":  30,
-                       "height":  60
-                   },
-                   {
-                       "id":  "entrancepatrolarrows/pathStartYellow",
-                       "category":  "entrancepatrolarrows",
-                       "categoryLabel":  "Entrance \u0026 Patrol Arrows",
-                       "label":  "path Start Yellow",
-                       "filename":  "pathStartYellow.jpg",
-                       "src":  "images/entrancepatrolarrows/pathStartYellow.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  247,
-                       "gridCols":  1,
-                       "gridRows":  2,
-                       "width":  30,
-                       "height":  60
-                   },
-                   {
-                       "id":  "entrancepatrolarrows/pathStartYellow",
-                       "category":  "entrancepatrolarrows",
-                       "categoryLabel":  "Entrance \u0026 Patrol Arrows",
-                       "label":  "path Start Yellow",
-                       "filename":  "pathStartYellow.png",
-                       "src":  "images/entrancepatrolarrows/pathStartYellow.png",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  247,
-                       "gridCols":  1,
-                       "gridRows":  2,
-                       "width":  30,
-                       "height":  60
-                   },
-                   {
-                       "id":  "furniture/arsenal",
+                       "id":  "furniture/barrel1",
                        "category":  "furniture",
                        "categoryLabel":  "Furniture",
-                       "label":  "arsenal",
-                       "filename":  "arsenal.jpg",
-                       "src":  "images/furniture/arsenal.jpg",
+                       "label":  "barrel1",
+                       "filename":  "barrel1.jpg",
+                       "src":  "images/furniture/barrel1.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1217,39 +1434,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "furniture/arsenal2",
-                       "category":  "furniture",
-                       "categoryLabel":  "Furniture",
-                       "label":  "arsenal2",
-                       "filename":  "arsenal2.jpg",
-                       "src":  "images/furniture/arsenal2.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "furniture/barrel",
-                       "category":  "furniture",
-                       "categoryLabel":  "Furniture",
-                       "label":  "barrel",
-                       "filename":  "barrel.jpg",
-                       "src":  "images/furniture/barrel.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Barrel",
+                       "limit":  6,
+                       "limitGroup":  "barrel"
                    },
                    {
                        "id":  "furniture/barrel2",
@@ -1265,7 +1454,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Barrel",
+                       "limit":  6,
+                       "limitGroup":  "barrel"
                    },
                    {
                        "id":  "furniture/bed",
@@ -1281,15 +1474,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  2,
                        "width":  30,
-                       "height":  60
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Bed",
+                       "limit":  6,
+                       "limitGroup":  "bed"
                    },
                    {
-                       "id":  "furniture/biblio",
+                       "id":  "furniture/bookcase",
                        "category":  "furniture",
                        "categoryLabel":  "Furniture",
-                       "label":  "biblio",
-                       "filename":  "biblio.jpg",
-                       "src":  "images/furniture/biblio.jpg",
+                       "label":  "bookcase",
+                       "filename":  "bookcase.jpg",
+                       "src":  "images/furniture/bookcase.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1297,15 +1494,59 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  2,
                        "width":  30,
-                       "height":  60
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Bookcase",
+                       "limit":  6,
+                       "limitGroup":  "bookcase"
                    },
                    {
-                       "id":  "furniture/box",
+                       "id":  "furniture/clutter1",
                        "category":  "furniture",
                        "categoryLabel":  "Furniture",
-                       "label":  "box",
-                       "filename":  "box.jpg",
-                       "src":  "images/furniture/box.jpg",
+                       "label":  "clutter1",
+                       "filename":  "clutter1.jpg",
+                       "src":  "images/furniture/clutter1.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  225,
+                       "gridCols":  1,
+                       "gridRows":  2,
+                       "width":  30,
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "furniture/clutter2",
+                       "category":  "furniture",
+                       "categoryLabel":  "Furniture",
+                       "label":  "clutter2",
+                       "filename":  "clutter2.jpg",
+                       "src":  "images/furniture/clutter2.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  225,
+                       "gridCols":  1,
+                       "gridRows":  2,
+                       "width":  30,
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "furniture/crate1",
+                       "category":  "furniture",
+                       "categoryLabel":  "Furniture",
+                       "label":  "crate1",
+                       "filename":  "crate1.jpg",
+                       "src":  "images/furniture/crate1.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1313,15 +1554,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Crate",
+                       "limit":  6,
+                       "limitGroup":  "crate"
                    },
                    {
-                       "id":  "furniture/box2",
+                       "id":  "furniture/crate2",
                        "category":  "furniture",
                        "categoryLabel":  "Furniture",
-                       "label":  "box2",
-                       "filename":  "box2.jpg",
-                       "src":  "images/furniture/box2.jpg",
+                       "label":  "crate2",
+                       "filename":  "crate2.jpg",
+                       "src":  "images/furniture/crate2.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1329,15 +1574,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Crate",
+                       "limit":  6,
+                       "limitGroup":  "crate"
                    },
                    {
-                       "id":  "furniture/brol",
+                       "id":  "furniture/desk",
                        "category":  "furniture",
                        "categoryLabel":  "Furniture",
-                       "label":  "brol",
-                       "filename":  "brol.jpg",
-                       "src":  "images/furniture/brol.jpg",
+                       "label":  "desk",
+                       "filename":  "desk.jpg",
+                       "src":  "images/furniture/desk.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1345,15 +1594,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  2,
                        "width":  30,
-                       "height":  60
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
-                       "id":  "furniture/column01",
+                       "id":  "furniture/rack1",
                        "category":  "furniture",
                        "categoryLabel":  "Furniture",
-                       "label":  "column01",
-                       "filename":  "column01.jpg",
-                       "src":  "images/furniture/column01.jpg",
+                       "label":  "rack1",
+                       "filename":  "rack1.jpg",
+                       "src":  "images/furniture/rack1.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1361,15 +1614,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Rack",
+                       "limit":  3,
+                       "limitGroup":  "rack"
                    },
                    {
-                       "id":  "furniture/column02",
+                       "id":  "furniture/rack2",
                        "category":  "furniture",
                        "categoryLabel":  "Furniture",
-                       "label":  "column02",
-                       "filename":  "column02.jpg",
-                       "src":  "images/furniture/column02.jpg",
+                       "label":  "rack2",
+                       "filename":  "rack2.jpg",
+                       "src":  "images/furniture/rack2.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1377,15 +1634,59 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Rack",
+                       "limit":  3,
+                       "limitGroup":  "rack"
                    },
                    {
-                       "id":  "furniture/desktop",
+                       "id":  "furniture/stoneColumn1",
                        "category":  "furniture",
                        "categoryLabel":  "Furniture",
-                       "label":  "desktop",
-                       "filename":  "desktop.jpg",
-                       "src":  "images/furniture/desktop.jpg",
+                       "label":  "stone Column1",
+                       "filename":  "stoneColumn1.jpg",
+                       "src":  "images/furniture/stoneColumn1.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  "Stone Column",
+                       "limit":  4,
+                       "limitGroup":  "stoneColumn"
+                   },
+                   {
+                       "id":  "furniture/stoneColumn2",
+                       "category":  "furniture",
+                       "categoryLabel":  "Furniture",
+                       "label":  "stone Column2",
+                       "filename":  "stoneColumn2.jpg",
+                       "src":  "images/furniture/stoneColumn2.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  "Stone Column",
+                       "limit":  4,
+                       "limitGroup":  "stoneColumn"
+                   },
+                   {
+                       "id":  "furniture/table",
+                       "category":  "furniture",
+                       "categoryLabel":  "Furniture",
+                       "label":  "table",
+                       "filename":  "table.jpg",
+                       "src":  "images/furniture/table.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -1393,39 +1694,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  2,
                        "width":  30,
-                       "height":  60
-                   },
-                   {
-                       "id":  "furniture/tableNight",
-                       "category":  "furniture",
-                       "categoryLabel":  "Furniture",
-                       "label":  "table Night",
-                       "filename":  "tableNight.jpg",
-                       "src":  "images/furniture/tableNight.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  225,
-                       "gridCols":  1,
-                       "gridRows":  2,
-                       "width":  30,
-                       "height":  60
-                   },
-                   {
-                       "id":  "furniture/wallBrol",
-                       "category":  "furniture",
-                       "categoryLabel":  "Furniture",
-                       "label":  "wall Brol",
-                       "filename":  "wallBrol.jpg",
-                       "src":  "images/furniture/wallBrol.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  225,
-                       "gridCols":  1,
-                       "gridRows":  2,
-                       "width":  30,
-                       "height":  60
+                       "height":  60,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Table",
+                       "limit":  6,
+                       "limitGroup":  "table"
                    },
                    {
                        "id":  "heroes/barbarianOrk",
@@ -1441,7 +1714,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_barbarianOrk"
                    },
                    {
                        "id":  "heroes/barbarianOrkBlue",
@@ -1457,7 +1734,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_barbarianOrk"
                    },
                    {
                        "id":  "heroes/boarBlue",
@@ -1473,7 +1754,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_boar"
                    },
                    {
                        "id":  "heroes/boarGreen",
@@ -1489,7 +1774,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_boar"
                    },
                    {
                        "id":  "heroes/demon02",
@@ -1505,7 +1794,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_demon"
                    },
                    {
                        "id":  "heroes/demonBlue",
@@ -1521,7 +1814,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_demon"
                    },
                    {
                        "id":  "heroes/idk",
@@ -1537,7 +1834,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_idk"
                    },
                    {
                        "id":  "heroes/idkBlue",
@@ -1553,7 +1854,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_idk"
                    },
                    {
                        "id":  "heroes/minotork",
@@ -1569,7 +1874,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_minotork"
                    },
                    {
                        "id":  "heroes/minotorkBlue",
@@ -1585,7 +1894,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_minotork"
                    },
                    {
                        "id":  "heroes/ogreGrisBlue",
@@ -1601,7 +1914,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_ogreGris"
                    },
                    {
                        "id":  "heroes/ogreGrisGreen",
@@ -1617,7 +1934,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_ogreGris"
                    },
                    {
                        "id":  "heroes/orc1",
@@ -1633,7 +1954,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orc1"
                    },
                    {
                        "id":  "heroes/orc2",
@@ -1649,7 +1974,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orc2"
                    },
                    {
                        "id":  "heroes/orc3",
@@ -1665,7 +1994,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orc3"
                    },
                    {
                        "id":  "heroes/orc4",
@@ -1681,7 +2014,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orc4"
                    },
                    {
                        "id":  "heroes/orc5",
@@ -1697,7 +2034,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orc5"
                    },
                    {
                        "id":  "heroes/orc6",
@@ -1713,7 +2054,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orc6"
                    },
                    {
                        "id":  "heroes/orkDwarf01",
@@ -1729,7 +2074,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkDwarf01"
                    },
                    {
                        "id":  "heroes/orkDwarf01Blue",
@@ -1745,7 +2094,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkDwarf01"
                    },
                    {
                        "id":  "heroes/orkDwarf02",
@@ -1761,7 +2114,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkDwarf02"
                    },
                    {
                        "id":  "heroes/orkDwarf02Blue",
@@ -1777,7 +2134,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkDwarf02"
                    },
                    {
                        "id":  "heroes/orkHelmet",
@@ -1793,7 +2154,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkHelmet"
                    },
                    {
                        "id":  "heroes/orkHelmetBlue",
@@ -1809,7 +2174,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkHelmet"
                    },
                    {
                        "id":  "heroes/orkWomen",
@@ -1825,7 +2194,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkWomen"
                    },
                    {
                        "id":  "heroes/orkWomenBlue",
@@ -1841,7 +2214,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkWomen"
                    },
                    {
                        "id":  "heroes/orkWtf",
@@ -1857,7 +2234,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkWtf"
                    },
                    {
                        "id":  "heroes/orkWtfBlue",
@@ -1873,7 +2254,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_orkWtf"
                    },
                    {
                        "id":  "heroes/pigMenBlue",
@@ -1889,7 +2274,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_pigMen"
                    },
                    {
                        "id":  "heroes/pigmenChiefBlue",
@@ -1905,7 +2294,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_pigmenChief"
                    },
                    {
                        "id":  "heroes/pigMenGreen",
@@ -1921,7 +2314,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_pigMen"
                    },
                    {
                        "id":  "heroes/pigSodlierGreen",
@@ -1937,7 +2334,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_pigSoldier"
                    },
                    {
                        "id":  "heroes/pigSoldierBlue",
@@ -1953,7 +2354,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_pigSoldier"
                    },
                    {
                        "id":  "heroes/pirateGob",
@@ -1969,7 +2374,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_pirateGob"
                    },
                    {
                        "id":  "heroes/pirateGobBlue",
@@ -1985,7 +2394,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_pirateGob"
                    },
                    {
                        "id":  "heroes/shaman",
@@ -2001,7 +2414,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_shaman"
                    },
                    {
                        "id":  "heroes/shamanBlue",
@@ -2017,7 +2434,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_shaman"
                    },
                    {
                        "id":  "heroes/shamanOrk",
@@ -2033,7 +2454,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_shamanOrk"
                    },
                    {
                        "id":  "heroes/shamanOrkBlue",
@@ -2049,7 +2474,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_shamanOrk"
                    },
                    {
                        "id":  "heroes/wtf02",
@@ -2065,7 +2494,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_wtf02"
                    },
                    {
                        "id":  "heroes/wtf02Blue",
@@ -2081,7 +2514,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "hero_wtf02"
                    },
                    {
                        "id":  "maptiles/01A",
@@ -2097,7 +2534,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile01"
                    },
                    {
                        "id":  "maptiles/01B",
@@ -2113,7 +2554,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile01"
                    },
                    {
                        "id":  "maptiles/02A",
@@ -2129,7 +2574,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile02"
                    },
                    {
                        "id":  "maptiles/02B",
@@ -2145,7 +2594,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile02"
                    },
                    {
                        "id":  "maptiles/03A",
@@ -2161,7 +2614,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile03"
                    },
                    {
                        "id":  "maptiles/03B",
@@ -2177,7 +2634,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile03"
                    },
                    {
                        "id":  "maptiles/04A",
@@ -2193,7 +2654,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile04"
                    },
                    {
                        "id":  "maptiles/04B",
@@ -2209,7 +2674,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile04"
                    },
                    {
                        "id":  "maptiles/05A",
@@ -2225,7 +2694,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile05"
                    },
                    {
                        "id":  "maptiles/05B",
@@ -2241,7 +2714,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile05"
                    },
                    {
                        "id":  "maptiles/06A",
@@ -2257,7 +2734,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile06"
                    },
                    {
                        "id":  "maptiles/06B",
@@ -2273,7 +2754,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile06"
                    },
                    {
                        "id":  "maptiles/07A",
@@ -2289,7 +2774,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  3,
                        "gridRows":  3,
                        "width":  90,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile07"
                    },
                    {
                        "id":  "maptiles/07B",
@@ -2305,7 +2794,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  3,
                        "gridRows":  3,
                        "width":  90,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile07"
                    },
                    {
                        "id":  "maptiles/08A",
@@ -2321,7 +2814,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  4,
                        "gridRows":  3,
                        "width":  120,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile08"
                    },
                    {
                        "id":  "maptiles/08B",
@@ -2337,7 +2834,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  4,
                        "gridRows":  3,
                        "width":  120,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile08"
                    },
                    {
                        "id":  "maptiles/09A",
@@ -2353,7 +2854,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  4,
                        "gridRows":  4,
                        "width":  120,
-                       "height":  120
+                       "height":  120,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile09"
                    },
                    {
                        "id":  "maptiles/09B",
@@ -2369,7 +2874,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  4,
                        "gridRows":  4,
                        "width":  120,
-                       "height":  120
+                       "height":  120,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile09"
                    },
                    {
                        "id":  "maptiles/10A",
@@ -2385,7 +2894,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Beast in the Woods",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile10"
                    },
                    {
                        "id":  "maptiles/10B",
@@ -2401,7 +2914,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Beast in the Woods",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile10"
                    },
                    {
                        "id":  "maptiles/11A",
@@ -2417,7 +2934,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Beast in the Woods",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile11"
                    },
                    {
                        "id":  "maptiles/11B",
@@ -2433,7 +2954,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Beast in the Woods",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile11"
                    },
                    {
                        "id":  "maptiles/12A",
@@ -2449,7 +2974,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Sewer Fever",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile12"
                    },
                    {
                        "id":  "maptiles/12B",
@@ -2465,7 +2994,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Sewer Fever",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile12"
                    },
                    {
                        "id":  "maptiles/12B_90",
@@ -2481,7 +3014,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  5,
                        "gridRows":  10,
                        "width":  150,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Sewer Fever",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile12"
                    },
                    {
                        "id":  "maptiles/13A",
@@ -2497,7 +3034,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Sewer Fever",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile13"
                    },
                    {
                        "id":  "maptiles/13B",
@@ -2513,7 +3054,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Sewer Fever",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile13"
                    },
                    {
                        "id":  "maptiles/14A",
@@ -2529,7 +3074,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile14"
                    },
                    {
                        "id":  "maptiles/14B",
@@ -2545,7 +3094,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile14"
                    },
                    {
                        "id":  "maptiles/15A",
@@ -2561,7 +3114,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile15"
                    },
                    {
                        "id":  "maptiles/15B",
@@ -2577,7 +3134,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile15"
                    },
                    {
                        "id":  "maptiles/16A",
@@ -2593,7 +3154,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile16"
                    },
                    {
                        "id":  "maptiles/16B",
@@ -2609,7 +3174,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile16"
                    },
                    {
                        "id":  "maptiles/17A",
@@ -2625,7 +3194,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile17"
                    },
                    {
                        "id":  "maptiles/17B",
@@ -2641,7 +3214,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile17"
                    },
                    {
                        "id":  "maptiles/18A",
@@ -2657,7 +3234,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile18"
                    },
                    {
                        "id":  "maptiles/18B",
@@ -2673,7 +3254,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile18"
                    },
                    {
                        "id":  "maptiles/19A",
@@ -2689,7 +3274,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile19"
                    },
                    {
                        "id":  "maptiles/19B",
@@ -2705,7 +3294,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile19"
                    },
                    {
                        "id":  "maptiles/20A",
@@ -2721,7 +3314,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile20"
                    },
                    {
                        "id":  "maptiles/20B",
@@ -2737,7 +3334,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile20"
                    },
                    {
                        "id":  "maptiles/21A",
@@ -2753,7 +3354,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile21"
                    },
                    {
                        "id":  "maptiles/21B",
@@ -2769,7 +3374,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile21"
                    },
                    {
                        "id":  "maptiles/22A",
@@ -2785,7 +3394,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile22"
                    },
                    {
                        "id":  "maptiles/22B",
@@ -2801,7 +3414,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile22"
                    },
                    {
                        "id":  "maptiles/23A",
@@ -2817,7 +3434,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile23"
                    },
                    {
                        "id":  "maptiles/23B",
@@ -2833,7 +3454,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile23"
                    },
                    {
                        "id":  "maptiles/24A",
@@ -2849,7 +3474,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile24"
                    },
                    {
                        "id":  "maptiles/24B",
@@ -2865,7 +3494,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile24"
                    },
                    {
                        "id":  "maptiles/25A",
@@ -2881,7 +3514,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile25"
                    },
                    {
                        "id":  "maptiles/25B",
@@ -2897,7 +3534,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile25"
                    },
                    {
                        "id":  "maptiles/26A",
@@ -2913,7 +3554,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Greedy \u0026 Doomed",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile26"
                    },
                    {
                        "id":  "maptiles/26B",
@@ -2929,7 +3574,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Greedy \u0026 Doomed",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile26"
                    },
                    {
                        "id":  "maptiles/27A",
@@ -2945,7 +3594,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Greedy \u0026 Doomed",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile27"
                    },
                    {
                        "id":  "maptiles/27B",
@@ -2961,7 +3614,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Greedy \u0026 Doomed",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile27"
                    },
                    {
                        "id":  "maptilenumbers/01A",
@@ -2977,7 +3634,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile01"
                    },
                    {
                        "id":  "maptilenumbers/01B",
@@ -2993,7 +3654,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile01"
                    },
                    {
                        "id":  "maptilenumbers/02A",
@@ -3009,7 +3674,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile02"
                    },
                    {
                        "id":  "maptilenumbers/02B",
@@ -3025,7 +3694,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile02"
                    },
                    {
                        "id":  "maptilenumbers/03A",
@@ -3041,7 +3714,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile03"
                    },
                    {
                        "id":  "maptilenumbers/03B",
@@ -3057,7 +3734,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile03"
                    },
                    {
                        "id":  "maptilenumbers/04A",
@@ -3073,7 +3754,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile04"
                    },
                    {
                        "id":  "maptilenumbers/04B",
@@ -3089,7 +3774,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile04"
                    },
                    {
                        "id":  "maptilenumbers/05A",
@@ -3105,7 +3794,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile05"
                    },
                    {
                        "id":  "maptilenumbers/05B",
@@ -3121,7 +3814,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile05"
                    },
                    {
                        "id":  "maptilenumbers/06A",
@@ -3137,7 +3834,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile06"
                    },
                    {
                        "id":  "maptilenumbers/06B",
@@ -3153,7 +3854,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  10,
                        "width":  300,
-                       "height":  300
+                       "height":  300,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile06"
                    },
                    {
                        "id":  "maptilenumbers/07A",
@@ -3169,7 +3874,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  3,
                        "gridRows":  3,
                        "width":  90,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile07"
                    },
                    {
                        "id":  "maptilenumbers/07B",
@@ -3185,7 +3894,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  3,
                        "gridRows":  3,
                        "width":  90,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile07"
                    },
                    {
                        "id":  "maptilenumbers/08A",
@@ -3201,7 +3914,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  4,
                        "gridRows":  3,
                        "width":  120,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile08"
                    },
                    {
                        "id":  "maptilenumbers/08B",
@@ -3217,7 +3934,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  4,
                        "gridRows":  3,
                        "width":  120,
-                       "height":  90
+                       "height":  90,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile08"
                    },
                    {
                        "id":  "maptilenumbers/09A",
@@ -3233,7 +3954,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  4,
                        "gridRows":  4,
                        "width":  120,
-                       "height":  120
+                       "height":  120,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile09"
                    },
                    {
                        "id":  "maptilenumbers/09B",
@@ -3249,7 +3974,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  4,
                        "gridRows":  4,
                        "width":  120,
-                       "height":  120
+                       "height":  120,
+                       "expansion":  "Corebox",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile09"
                    },
                    {
                        "id":  "maptilenumbers/10A",
@@ -3265,7 +3994,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Beast in the Woods",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile10"
                    },
                    {
                        "id":  "maptilenumbers/10B",
@@ -3281,7 +4014,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Beast in the Woods",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile10"
                    },
                    {
                        "id":  "maptilenumbers/11A",
@@ -3297,7 +4034,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Beast in the Woods",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile11"
                    },
                    {
                        "id":  "maptilenumbers/11B",
@@ -3313,7 +4054,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Beast in the Woods",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile11"
                    },
                    {
                        "id":  "maptilenumbers/12A",
@@ -3329,7 +4074,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Sewer Fever",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile12"
                    },
                    {
                        "id":  "maptilenumbers/12B",
@@ -3345,7 +4094,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Sewer Fever",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile12"
                    },
                    {
                        "id":  "maptilenumbers/13A",
@@ -3361,7 +4114,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Sewer Fever",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile13"
                    },
                    {
                        "id":  "maptilenumbers/13B",
@@ -3377,7 +4134,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Sewer Fever",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile13"
                    },
                    {
                        "id":  "maptilenumbers/14A",
@@ -3393,7 +4154,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile14"
                    },
                    {
                        "id":  "maptilenumbers/14B",
@@ -3409,7 +4174,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile14"
                    },
                    {
                        "id":  "maptilenumbers/15A",
@@ -3425,7 +4194,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile15"
                    },
                    {
                        "id":  "maptilenumbers/15B",
@@ -3441,7 +4214,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile15"
                    },
                    {
                        "id":  "maptilenumbers/16A",
@@ -3457,7 +4234,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile16"
                    },
                    {
                        "id":  "maptilenumbers/16B",
@@ -3473,7 +4254,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile16"
                    },
                    {
                        "id":  "maptilenumbers/17A",
@@ -3489,7 +4274,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile17"
                    },
                    {
                        "id":  "maptilenumbers/17B",
@@ -3505,7 +4294,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile17"
                    },
                    {
                        "id":  "maptilenumbers/18A",
@@ -3521,7 +4314,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile18"
                    },
                    {
                        "id":  "maptilenumbers/18B",
@@ -3537,7 +4334,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile18"
                    },
                    {
                        "id":  "maptilenumbers/19A",
@@ -3553,7 +4354,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile19"
                    },
                    {
                        "id":  "maptilenumbers/19B",
@@ -3569,7 +4374,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile19"
                    },
                    {
                        "id":  "maptilenumbers/20A",
@@ -3585,7 +4394,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile20"
                    },
                    {
                        "id":  "maptilenumbers/20B",
@@ -3601,7 +4414,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile20"
                    },
                    {
                        "id":  "maptilenumbers/21A",
@@ -3617,7 +4434,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile21"
                    },
                    {
                        "id":  "maptilenumbers/21B",
@@ -3633,7 +4454,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile21"
                    },
                    {
                        "id":  "maptilenumbers/22A",
@@ -3649,7 +4474,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile22"
                    },
                    {
                        "id":  "maptilenumbers/22B",
@@ -3665,7 +4494,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile22"
                    },
                    {
                        "id":  "maptilenumbers/23A",
@@ -3681,7 +4514,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile23"
                    },
                    {
                        "id":  "maptilenumbers/23B",
@@ -3697,7 +4534,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile23"
                    },
                    {
                        "id":  "maptilenumbers/24A",
@@ -3713,7 +4554,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile24"
                    },
                    {
                        "id":  "maptilenumbers/24B",
@@ -3729,7 +4574,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile24"
                    },
                    {
                        "id":  "maptilenumbers/25A",
@@ -3745,7 +4594,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile25"
                    },
                    {
                        "id":  "maptilenumbers/25B",
@@ -3761,7 +4614,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Wings \u0026 Claws",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile25"
                    },
                    {
                        "id":  "maptilenumbers/26A",
@@ -3777,7 +4634,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Greedy \u0026 Doomed",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile26"
                    },
                    {
                        "id":  "maptilenumbers/26B",
@@ -3793,7 +4654,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Greedy \u0026 Doomed",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile26"
                    },
                    {
                        "id":  "maptilenumbers/27A",
@@ -3809,7 +4674,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Greedy \u0026 Doomed",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile27"
                    },
                    {
                        "id":  "maptilenumbers/27B",
@@ -3825,7 +4694,31 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  10,
                        "gridRows":  5,
                        "width":  300,
-                       "height":  150
+                       "height":  150,
+                       "expansion":  "Greedy \u0026 Doomed",
+                       "canonicalName":  null,
+                       "limit":  1,
+                       "limitGroup":  "tile27"
+                   },
+                   {
+                       "id":  "misc/amzasTrap",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "amzas Trap",
+                       "filename":  "amzasTrap.jpg",
+                       "src":  "images/misc/amzasTrap.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Elven Vestiges",
+                       "canonicalName":  "Amza\u0027s Trap",
+                       "limit":  4,
+                       "limitGroup":  "amzasTrap"
                    },
                    {
                        "id":  "misc/ancre",
@@ -3841,7 +4734,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "misc/axe",
@@ -3857,7 +4754,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "misc/basePawn",
@@ -3873,15 +4774,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
-                       "id":  "misc/bell",
+                       "id":  "misc/bell1",
                        "category":  "misc",
                        "categoryLabel":  "Misc",
-                       "label":  "bell",
-                       "filename":  "bell.jpg",
-                       "src":  "images/misc/bell.jpg",
+                       "label":  "bell1",
+                       "filename":  "bell1.jpg",
+                       "src":  "images/misc/bell1.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -3889,7 +4794,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Bell",
+                       "limit":  2,
+                       "limitGroup":  "bell"
                    },
                    {
                        "id":  "misc/bell2",
@@ -3905,7 +4814,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Bell",
+                       "limit":  2,
+                       "limitGroup":  "bell"
                    },
                    {
                        "id":  "misc/bell3",
@@ -3921,7 +4834,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Bell",
+                       "limit":  2,
+                       "limitGroup":  "bell"
                    },
                    {
                        "id":  "misc/blade",
@@ -3937,15 +4854,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
-                       "id":  "misc/fairy",
+                       "id":  "misc/chicken",
                        "category":  "misc",
                        "categoryLabel":  "Misc",
-                       "label":  "fairy",
-                       "filename":  "fairy.jpg",
-                       "src":  "images/misc/fairy.jpg",
+                       "label":  "chicken",
+                       "filename":  "chicken.jpg",
+                       "src":  "images/misc/chicken.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -3953,103 +4874,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "misc/fosse01",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "fosse01",
-                       "filename":  "fosse01.jpg",
-                       "src":  "images/misc/fosse01.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  714,
-                       "sourceHeight":  1028,
-                       "gridCols":  6,
-                       "gridRows":  9,
-                       "width":  180,
-                       "height":  270
-                   },
-                   {
-                       "id":  "misc/fosse02",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "fosse02",
-                       "filename":  "fosse02.jpg",
-                       "src":  "images/misc/fosse02.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  709,
-                       "sourceHeight":  710,
-                       "gridCols":  6,
-                       "gridRows":  6,
-                       "width":  180,
-                       "height":  180
-                   },
-                   {
-                       "id":  "misc/fosse03",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "fosse03",
-                       "filename":  "fosse03.jpg",
-                       "src":  "images/misc/fosse03.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  395,
-                       "sourceHeight":  390,
-                       "gridCols":  3,
-                       "gridRows":  3,
-                       "width":  90,
-                       "height":  90
-                   },
-                   {
-                       "id":  "misc/fosse04",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "fosse04",
-                       "filename":  "fosse04.jpg",
-                       "src":  "images/misc/fosse04.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  710,
-                       "sourceHeight":  1028,
-                       "gridCols":  6,
-                       "gridRows":  9,
-                       "width":  180,
-                       "height":  270
-                   },
-                   {
-                       "id":  "misc/fosse05",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "fosse05",
-                       "filename":  "fosse05.jpg",
-                       "src":  "images/misc/fosse05.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  710,
-                       "sourceHeight":  710,
-                       "gridCols":  6,
-                       "gridRows":  6,
-                       "width":  180,
-                       "height":  180
-                   },
-                   {
-                       "id":  "misc/hostile_chicken_1",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "hostile chicken 1",
-                       "filename":  "hostile_chicken_1.jpg",
-                       "src":  "images/misc/hostile_chicken_1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Chicken",
+                       "limit":  4,
+                       "limitGroup":  "chicken"
                    },
                    {
                        "id":  "misc/hostile_special_1",
@@ -4065,7 +4894,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "misc/jewel",
@@ -4081,7 +4914,31 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
+                   },
+                   {
+                       "id":  "misc/landmine",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "landmine",
+                       "filename":  "landmine.jpg",
+                       "src":  "images/misc/landmine.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Royal Mines",
+                       "canonicalName":  "Heckarr\u0027s Landmine",
+                       "limit":  1,
+                       "limitGroup":  "landmine"
                    },
                    {
                        "id":  "misc/log",
@@ -4097,135 +4954,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "misc/mine",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "mine",
-                       "filename":  "mine.jpg",
-                       "src":  "images/misc/mine.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "misc/nr1",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "nr1",
-                       "filename":  "nr1.jpg",
-                       "src":  "images/misc/nr1.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "misc/nr2",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "nr2",
-                       "filename":  "nr2.jpg",
-                       "src":  "images/misc/nr2.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "misc/nr3",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "nr3",
-                       "filename":  "nr3.jpg",
-                       "src":  "images/misc/nr3.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "misc/nr4",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "nr4",
-                       "filename":  "nr4.jpg",
-                       "src":  "images/misc/nr4.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "misc/nr5",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "nr5",
-                       "filename":  "nr5.jpg",
-                       "src":  "images/misc/nr5.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "misc/nr6",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "nr6",
-                       "filename":  "nr6.jpg",
-                       "src":  "images/misc/nr6.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
-                   },
-                   {
-                       "id":  "misc/objective",
-                       "category":  "misc",
-                       "categoryLabel":  "Misc",
-                       "label":  "objective",
-                       "filename":  "objective.jpg",
-                       "src":  "images/misc/objective.jpg",
-                       "type":  "piece",
-                       "includeInToolbox":  true,
-                       "sourceWidth":  120,
-                       "sourceHeight":  120,
-                       "gridCols":  1,
-                       "gridRows":  1,
-                       "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  null,
+                       "canonicalName":  null,
+                       "limit":  null,
+                       "limitGroup":  null
                    },
                    {
                        "id":  "misc/pig",
@@ -4241,15 +4974,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "PorkQuest",
+                       "canonicalName":  "Pig",
+                       "limit":  7,
+                       "limitGroup":  "pig"
                    },
                    {
-                       "id":  "misc/skull01",
+                       "id":  "misc/presence1",
                        "category":  "misc",
                        "categoryLabel":  "Misc",
-                       "label":  "skull01",
-                       "filename":  "skull01.jpg",
-                       "src":  "images/misc/skull01.jpg",
+                       "label":  "presence1",
+                       "filename":  "presence1.jpg",
+                       "src":  "images/misc/presence1.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -4257,15 +4994,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Presence - Special - 1",
+                       "limit":  1,
+                       "limitGroup":  "presence1"
                    },
                    {
-                       "id":  "misc/skull02",
+                       "id":  "misc/presence2",
                        "category":  "misc",
                        "categoryLabel":  "Misc",
-                       "label":  "skull02",
-                       "filename":  "skull02.jpg",
-                       "src":  "images/misc/skull02.jpg",
+                       "label":  "presence2",
+                       "filename":  "presence2.jpg",
+                       "src":  "images/misc/presence2.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -4273,15 +5014,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Presence - Special - 2",
+                       "limit":  1,
+                       "limitGroup":  "presence2"
                    },
                    {
-                       "id":  "misc/skull03",
+                       "id":  "misc/presence3",
                        "category":  "misc",
                        "categoryLabel":  "Misc",
-                       "label":  "skull03",
-                       "filename":  "skull03.jpg",
-                       "src":  "images/misc/skull03.jpg",
+                       "label":  "presence3",
+                       "filename":  "presence3.jpg",
+                       "src":  "images/misc/presence3.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -4289,7 +5034,91 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Presence - Special - 3",
+                       "limit":  1,
+                       "limitGroup":  "presence3"
+                   },
+                   {
+                       "id":  "misc/presence4",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "presence4",
+                       "filename":  "presence4.jpg",
+                       "src":  "images/misc/presence4.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Presence - Special - 4",
+                       "limit":  1,
+                       "limitGroup":  "presence4"
+                   },
+                   {
+                       "id":  "misc/presence5",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "presence5",
+                       "filename":  "presence5.jpg",
+                       "src":  "images/misc/presence5.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Presence - Special - 5",
+                       "limit":  1,
+                       "limitGroup":  "presence5"
+                   },
+                   {
+                       "id":  "misc/presence6",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "presence6",
+                       "filename":  "presence6.jpg",
+                       "src":  "images/misc/presence6.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Presence - Special - 6",
+                       "limit":  1,
+                       "limitGroup":  "presence6"
+                   },
+                   {
+                       "id":  "misc/presenceExclaim",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "presence Exclaim",
+                       "filename":  "presenceExclaim.jpg",
+                       "src":  "images/misc/presenceExclaim.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Presence - Special - !",
+                       "limit":  4,
+                       "limitGroup":  "presenceExclaim"
                    },
                    {
                        "id":  "misc/smoke1",
@@ -4305,7 +5134,11 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Smoke",
+                       "limit":  5,
+                       "limitGroup":  "smoke"
                    },
                    {
                        "id":  "misc/smoke2",
@@ -4321,15 +5154,19 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Corebox",
+                       "canonicalName":  "Smoke",
+                       "limit":  5,
+                       "limitGroup":  "smoke"
                    },
                    {
-                       "id":  "misc/trap",
+                       "id":  "misc/spectralSkull1",
                        "category":  "misc",
                        "categoryLabel":  "Misc",
-                       "label":  "trap",
-                       "filename":  "trap.jpg",
-                       "src":  "images/misc/trap.jpg",
+                       "label":  "spectral Skull1",
+                       "filename":  "spectralSkull1.jpg",
+                       "src":  "images/misc/spectralSkull1.jpg",
                        "type":  "piece",
                        "includeInToolbox":  true,
                        "sourceWidth":  120,
@@ -4337,7 +5174,171 @@ window.ORCQUEST_ASSETS = {
                        "gridCols":  1,
                        "gridRows":  1,
                        "width":  30,
-                       "height":  30
+                       "height":  30,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  "Spectral Skull",
+                       "limit":  3,
+                       "limitGroup":  "spectralSkull"
+                   },
+                   {
+                       "id":  "misc/spectralSkull2",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "spectral Skull2",
+                       "filename":  "spectralSkull2.jpg",
+                       "src":  "images/misc/spectralSkull2.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  "Spectral Skull",
+                       "limit":  3,
+                       "limitGroup":  "spectralSkull"
+                   },
+                   {
+                       "id":  "misc/spectralSkull3",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "spectral Skull3",
+                       "filename":  "spectralSkull3.jpg",
+                       "src":  "images/misc/spectralSkull3.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Death Crypt",
+                       "canonicalName":  "Spectral Skull",
+                       "limit":  3,
+                       "limitGroup":  "spectralSkull"
+                   },
+                   {
+                       "id":  "misc/spikePit1",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "spike Pit1",
+                       "filename":  "spikePit1.jpg",
+                       "src":  "images/misc/spikePit1.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  714,
+                       "sourceHeight":  1028,
+                       "gridCols":  6,
+                       "gridRows":  9,
+                       "width":  180,
+                       "height":  270,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  "Spike Pit",
+                       "limit":  4,
+                       "limitGroup":  "spikePit"
+                   },
+                   {
+                       "id":  "misc/spikePit2",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "spike Pit2",
+                       "filename":  "spikePit2.jpg",
+                       "src":  "images/misc/spikePit2.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  709,
+                       "sourceHeight":  710,
+                       "gridCols":  6,
+                       "gridRows":  6,
+                       "width":  180,
+                       "height":  180,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  "Spike Pit",
+                       "limit":  4,
+                       "limitGroup":  "spikePit"
+                   },
+                   {
+                       "id":  "misc/spikePit3",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "spike Pit3",
+                       "filename":  "spikePit3.jpg",
+                       "src":  "images/misc/spikePit3.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  395,
+                       "sourceHeight":  390,
+                       "gridCols":  3,
+                       "gridRows":  3,
+                       "width":  90,
+                       "height":  90,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  "Spike Pit",
+                       "limit":  4,
+                       "limitGroup":  "spikePit"
+                   },
+                   {
+                       "id":  "misc/spikePit4",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "spike Pit4",
+                       "filename":  "spikePit4.jpg",
+                       "src":  "images/misc/spikePit4.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  710,
+                       "sourceHeight":  1028,
+                       "gridCols":  6,
+                       "gridRows":  9,
+                       "width":  180,
+                       "height":  270,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  "Spike Pit",
+                       "limit":  4,
+                       "limitGroup":  "spikePit"
+                   },
+                   {
+                       "id":  "misc/spikePit5",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "spike Pit5",
+                       "filename":  "spikePit5.jpg",
+                       "src":  "images/misc/spikePit5.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  710,
+                       "sourceHeight":  710,
+                       "gridCols":  6,
+                       "gridRows":  6,
+                       "width":  180,
+                       "height":  180,
+                       "expansion":  "Blood for Blood",
+                       "canonicalName":  "Spike Pit",
+                       "limit":  4,
+                       "limitGroup":  "spikePit"
+                   },
+                   {
+                       "id":  "misc/syleTheFairy",
+                       "category":  "misc",
+                       "categoryLabel":  "Misc",
+                       "label":  "syle The Fairy",
+                       "filename":  "syleTheFairy.jpg",
+                       "src":  "images/misc/syleTheFairy.jpg",
+                       "type":  "piece",
+                       "includeInToolbox":  true,
+                       "sourceWidth":  120,
+                       "sourceHeight":  120,
+                       "gridCols":  1,
+                       "gridRows":  1,
+                       "width":  30,
+                       "height":  30,
+                       "expansion":  "Hero Box",
+                       "canonicalName":  "Syle the Fairy",
+                       "limit":  1,
+                       "limitGroup":  "syleTheFairy"
                    }
                ]
 };
