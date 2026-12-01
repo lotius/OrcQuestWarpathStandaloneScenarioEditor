@@ -4,7 +4,6 @@ const assetManifest = window.ORCQUEST_ASSETS || { categories: [], assets: [] };
 
 const DEFAULT_GRID_COLS = 40;
 const DEFAULT_GRID_ROWS = 35;
-const PATROL_COLORS = ["Blue", "Yellow", "Red"];
 
 // Only directional assets may be rotated. Round tokens (enemies, heroes) and
 // misc pieces stay fixed.
@@ -14,6 +13,32 @@ const ROTATABLE_CATEGORIES = new Set([
   "furniture",
   "entrancepatrolarrows"
 ]);
+
+/* Doors and wall pieces "ride" a wall line instead of filling a square.
+ *
+ * Map tile walls run along the grid lines. A physical door token is one
+ * square long but only about half a square deep, centred on the wall. So a
+ * door is drawn as a strip WALL_TOKEN_DEPTH cells deep, cropped from its art
+ * (source art is 120px per cell, never stretched) so the wall line in the
+ * art runs down the middle of the strip, and the strip is centred on one
+ * edge of the door's footprint. Unrotated, single doors sit on the TOP edge
+ * and the double door on the LEFT edge; each 90 degree rotation moves the
+ * door to the next edge clockwise (top, right, bottom, left), so a wall can
+ * be reached from the square on either side of it. The footprint itself
+ * (dragging, collision, saved position) is unchanged.
+ *
+ *   axis   - "y": the wall runs horizontally across the art; "x": vertically
+ *   frac   - where the wall line sits across that axis (0 = top / left edge),
+ *            measured from the stone stubs in the artwork
+ *   aspect - art height / width, used until the image has loaded */
+const WALL_TOKEN_DEPTH = 0.5;
+const WALL_ANCHOR_CATEGORY = "doorswalls";
+const WALL_ANCHOR_DEFAULT = { axis: "y", frac: 0.36, aspect: 78 / 120 };
+const WALL_ANCHOR_OVERRIDES = {
+  "doorswalls/doubleDoorClosed": { axis: "x", frac: 0.4, aspect: 334 / 120 },
+  "doorswalls/doubleDoorOpen": { axis: "x", frac: 0.4, aspect: 334 / 120 }
+};
+const SOURCE_PX_PER_CELL = 120;
 
 let gridCols = DEFAULT_GRID_COLS;
 let gridRows = DEFAULT_GRID_ROWS;
@@ -53,6 +78,8 @@ const COMMIT_DEBOUNCE_MS = 400;
 const AUTOSAVE_STORAGE_KEY = "orcquest.autosave.v1";
 const TILE_LIMITS_STORAGE_KEY = "orcquest.enforceTileLimits.v1";
 const COMPONENT_LIMITS_STORAGE_KEY = "orcquest.enforceComponentLimits.v1";
+const THEME_STORAGE_KEY = "orcquest.theme.v1";
+const SIDE_SECTIONS_STORAGE_KEY = "orcquest.sideSections.v1";
 
 const historyState = {
   stack: [],
@@ -62,7 +89,7 @@ const historyState = {
 };
 
 function setZoomPercent(percent) {
-  const clampedPercent = Math.max(50, Math.min(200, Math.round(percent)));
+  const clampedPercent = Math.max(25, Math.min(200, Math.round(percent)));
   currentZoom = clampedPercent / 100;
   $("#zoomRange").val(clampedPercent);
   $("#zoomValueLabel").text(clampedPercent + "%");
@@ -88,10 +115,36 @@ function fitInitialZoomToWorkspace() {
   setZoomPercent(Math.max(100, fittedPercent));
 }
 
+function fitZoomToBoard() {
+  const zoomWrapper = document.getElementById("mapZoomWrapper");
+  const mapWidth = gridCols * cellSize;
+  const mapHeight = gridRows * cellSize;
+  if (!zoomWrapper || !mapWidth || !mapHeight) {
+    return;
+  }
+
+  // the wrapper has 8px padding on each side
+  const availableWidth = zoomWrapper.clientWidth - 16;
+  const availableHeight = zoomWrapper.clientHeight - 16;
+  const percent = Math.min(availableWidth / mapWidth, availableHeight / mapHeight) * 100;
+  setZoomPercent(Math.floor(percent));
+  zoomWrapper.scrollTo(0, 0);
+}
+
 function updateThemeButton() {
   const theme = document.body.getAttribute("data-theme");
   const btn = document.getElementById("themeToggle");
-  btn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+  btn.textContent = theme === "dungeon" ? "Parchment Mode" : "Dungeon Mode";
+}
+
+function applyStoredTheme() {
+  let theme = "parchment";
+  try {
+    theme = window.localStorage.getItem(THEME_STORAGE_KEY) === "dungeon" ? "dungeon" : "parchment";
+  } catch (error) {
+    // ignore storage failures
+  }
+  document.body.setAttribute("data-theme", theme);
 }
 
 function openManual() {
@@ -133,9 +186,14 @@ function showToast(message, duration = 4000) {
 }
 
 function toggleTheme() {
-  const current = document.body.getAttribute("data-theme") || "dark";
-  const next = current === "dark" ? "light" : "dark";
+  const current = document.body.getAttribute("data-theme") || "parchment";
+  const next = current === "dungeon" ? "parchment" : "dungeon";
   document.body.setAttribute("data-theme", next);
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch (error) {
+    // ignore storage failures
+  }
   updateThemeButton();
 }
 
@@ -325,7 +383,7 @@ function setupChangeTracking() {
     }
   });
 
-  ["mainReserve", "patrolsContainer", "additionalObjectivesContainer"].forEach((id) => {
+  ["additionalObjectivesContainer"].forEach((id) => {
     const node = document.getElementById(id);
     if (node) {
       observer.observe(node, structureObserverConfig);
@@ -335,7 +393,7 @@ function setupChangeTracking() {
   // MutationObserver does not see typed input/select values, so track those too.
   $(document).on(
     "input change",
-    "#scenarioTitle, #scenarioTitleModal, #mainObjectiveTitle, #rightPanel input, #rightPanel select, #additionalObjectivesContainer input",
+    "#scenarioTitle, #scenarioTitleModal, #questChapter, #questLabel, #mainObjectiveTitle, #reserveModal input, #reserveModal select, #patrolModal input, #patrolModal select, #additionalObjectivesContainer input",
     scheduleCommit
   );
 }
@@ -959,15 +1017,18 @@ function setCellColor($cell, color) {
 function getGridState() {
   const result = [];
 
+  const cells = document.getElementById("pathGrid").children;
+
   for (let row = 0; row < gridRows; row += 1) {
     const gridRow = [];
 
     for (let col = 0; col < gridCols; col += 1) {
-      const cell = $('.pathCell[data-row="' + row + '"][data-col="' + col + '"]');
-      if (cell.hasClass("path-blue")) gridRow.push("blue");
-      else if (cell.hasClass("path-yellow")) gridRow.push("yellow");
-      else if (cell.hasClass("path-green")) gridRow.push("green");
-      else if (cell.hasClass("path-red")) gridRow.push("red");
+      const list = cells[row * gridCols + col]?.classList;
+      if (!list) gridRow.push(null);
+      else if (list.contains("path-blue")) gridRow.push("blue");
+      else if (list.contains("path-yellow")) gridRow.push("yellow");
+      else if (list.contains("path-green")) gridRow.push("green");
+      else if (list.contains("path-red")) gridRow.push("red");
       else gridRow.push(null);
     }
 
@@ -978,9 +1039,11 @@ function getGridState() {
 }
 
 function loadGridState(gridState) {
+  const cells = document.getElementById("pathGrid").children;
+
   for (let row = 0; row < gridRows; row += 1) {
     for (let col = 0; col < gridCols; col += 1) {
-      const cell = $('.pathCell[data-row="' + row + '"][data-col="' + col + '"]');
+      const cell = $(cells[row * gridCols + col]);
       setCellColor(cell, "clear");
 
       if (!gridState || !gridState[row]) {
@@ -997,6 +1060,58 @@ function loadGridState(gridState) {
 
 function setPathEditMode(on) {
   $("#pathGrid").css("pointer-events", on ? "auto" : "none");
+  $("#editPathsToggle").prop("checked", !!on);
+  $("body").toggleClass("path-painting", !!on);
+  if (on) {
+    clearSelection();
+  }
+}
+
+function setPathColor(color) {
+  currentPathColor = color;
+  $(".color-btn").each(function () {
+    $(this).toggleClass("active", $(this).data("path") === color);
+  });
+}
+
+/* Right-panel sections collapse when their heading is clicked; the state is
+ * remembered per section across sessions. */
+function readCollapsedSections() {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(SIDE_SECTIONS_STORAGE_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function setSideSectionCollapsed($section, collapsed) {
+  $section.toggleClass("collapsed", collapsed);
+  $section.children(".side-section-toggle").attr("aria-expanded", collapsed ? "false" : "true");
+}
+
+function initSideSections() {
+  const collapsed = readCollapsedSections();
+  $("#rightPanel .side-section[data-section]").each(function () {
+    setSideSectionCollapsed($(this), collapsed.includes($(this).attr("data-section")));
+  });
+
+  $("#rightPanel").on("click keydown", ".side-section-toggle", function (event) {
+    if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") {
+      return;
+    }
+    event.preventDefault();
+    const $section = $(this).closest(".side-section");
+    setSideSectionCollapsed($section, !$section.hasClass("collapsed"));
+    const keys = $("#rightPanel .side-section.collapsed").map(function () {
+      return $(this).attr("data-section");
+    }).get();
+    try {
+      window.localStorage.setItem(SIDE_SECTIONS_STORAGE_KEY, JSON.stringify(keys));
+    } catch (error) {
+      // ignore storage failures
+    }
+  });
 }
 
 function buildTrimmedGridState(sourceGridState, nextCols, nextRows, colOffset = 0, rowOffset = 0) {
@@ -1444,6 +1559,13 @@ function applyElementFootprint($el, cols, rows) {
   updateElementSizeClass($el);
 }
 
+function getWallAnchor($el) {
+  if ($el.attr("data-category") !== WALL_ANCHOR_CATEGORY) {
+    return null;
+  }
+  return WALL_ANCHOR_OVERRIDES[$el.attr("data-asset-id")] || WALL_ANCHOR_DEFAULT;
+}
+
 function updateElementImageTransform($el) {
   const $img = $el.find("img").first();
   const rotation = parseInt($el.attr("data-rotation") || "0", 10);
@@ -1451,14 +1573,61 @@ function updateElementImageTransform($el) {
 
   const boxWidth = cols * cellSize;
   const boxHeight = rows * cellSize;
+  // the footprint as it is before rotation (the image is rotated about its centre)
   const imageWidth = rotation % 180 === 0 ? boxWidth : boxHeight;
   const imageHeight = rotation % 180 === 0 ? boxHeight : boxWidth;
 
+  const anchor = getWallAnchor($el);
+  if (!anchor) {
+    $img.css({
+      width: imageWidth + "px",
+      height: imageHeight + "px",
+      objectFit: "",
+      objectPosition: "",
+      transform: "translate(-50%, -50%) rotate(" + rotation + "deg)"
+    });
+    return;
+  }
+
+  // The art at board scale (not drawn directly; it is cropped below).
+  const img = $img[0];
+  const natW = (img && img.naturalWidth) || SOURCE_PX_PER_CELL;
+  const natH = (img && img.naturalHeight) || SOURCE_PX_PER_CELL * anchor.aspect;
+  const artW = natW * cellSize / SOURCE_PX_PER_CELL;
+  const artH = natH * cellSize / SOURCE_PX_PER_CELL;
+  const depth = WALL_TOKEN_DEPTH * cellSize;
+  const horizontal = anchor.axis === "y";
+
+  // Strip: full art length along the wall, `depth` across it.
+  const stripW = horizontal ? artW : Math.min(depth, artW);
+  const stripH = horizontal ? Math.min(depth, artH) : artH;
+
+  // Crop window across the wall: centre it on the wall line, kept inside the art.
+  const across = horizontal ? artH : artW;
+  const strip = horizontal ? stripH : stripW;
+  const spare = across - strip;
+  const cropStart = Math.max(0, Math.min(spare, anchor.frac * across - strip / 2));
+  const cropPct = spare > 0 ? (cropStart / spare) * 100 : 50;
+  // where the wall line ends up inside the strip (centre, unless clamped)
+  const wallInStrip = anchor.frac * across - cropStart;
+
+  // Shift, in the art's own unrotated frame, so the wall line lands on the
+  // top edge (axis y) or left edge (axis x) of the unrotated footprint; the
+  // rotation that follows carries that edge round with it.
+  const dx = horizontal ? 0 : -imageWidth / 2 - (wallInStrip - stripW / 2);
+  const dy = horizontal ? -imageHeight / 2 - (wallInStrip - stripH / 2) : 0;
+
   $img.css({
-    width: imageWidth + "px",
-    height: imageHeight + "px",
-    transform: "translate(-50%, -50%) rotate(" + rotation + "deg)"
+    width: stripW + "px",
+    height: stripH + "px",
+    objectFit: "cover",
+    objectPosition: horizontal ? "50% " + cropPct + "%" : cropPct + "% 50%",
+    transform: "translate(-50%, -50%) rotate(" + rotation + "deg) translate(" + dx + "px, " + dy + "px)"
   });
+
+  if (img && !img.complete) {
+    $img.one("load", () => updateElementImageTransform($el));
+  }
 }
 
 function isRotatableElement($el) {
@@ -1714,210 +1883,14 @@ function loadMapElements(list) {
   });
 }
 
-function makeReserveItem(hostile) {
-  const $item = $('<div class="reserve-item"></div>');
-  const $img = $("<img>");
-  $img.attr("src", hostile.imgSrc || "hostile_placeholder.png");
-
-  const $qty = $('<input type="number" min="1" class="small-input">');
-  $qty.val(hostile.qty || 1);
-
-  const $remove = $('<button class="remove-btn">X</button>');
-  $remove.on("click", () => $item.remove());
-
-  $item.append($img);
-  $item.append($('<span style="font-size:11px;color:#ddd;">x</span>'));
-  $item.append($qty);
-  $item.append($remove);
-  $item.data("hostileData", hostile);
-  return $item;
-}
-
-function collectMainReserve() {
-  const result = [];
-
-  $("#mainReserve .reserve-item").each(function () {
-    const $item = $(this);
-    const data = $item.data("hostileData") || {};
-    const qty = parseInt($item.find('input[type="number"]').val() || "1", 10);
-
-    result.push({
-      imgSrc: data.imgSrc || $item.find("img").attr("src"),
-      qty
-    });
-  });
-
-  return result;
-}
-
-function loadMainReserve(list) {
-  $("#mainReserve").empty();
-  if (!Array.isArray(list)) {
-    return;
-  }
-
-  list.forEach((hostile) => {
-    $("#mainReserve").append(makeReserveItem(hostile));
-  });
-}
-
-function makePatrolBlock(patrolData, index) {
-  const $block = $('<div class="patrol-block"></div>');
-  const colorName = PATROL_COLORS[index] || "Patrol " + (index + 1);
-  const $header = $('<div class="patrol-header"></div>');
-  const $title = $("<span>" + colorName + " patrol</span>");
-  const $maxSelect = $("<select></select>");
-
-  for (let i = 1; i <= 5; i += 1) {
-    $maxSelect.append('<option value="' + i + '">' + i + "</option>");
-  }
-
-  $maxSelect.val(patrolData.maxNbr || 1);
-
-  const $remove = $('<button class="remove-btn">Del</button>');
-  $remove.on("click", () => {
-    $block.remove();
-    renumberPatrols();
-  });
-
-  $header.append($title);
-  $header.append($("<span>Max: </span>"));
-  $header.append($maxSelect);
-  $header.append($remove);
-
-  const $cols = $('<div class="flex-row"></div>');
-
-  for (let i = 0; i < 3; i += 1) {
-    const $col = $('<div style="flex:1;min-width:80px;"></div>');
-    const $colTitle = $('<div style="font-size:11px;margin-bottom:2px;">Col ' + (i + 1) + "</div>");
-    const $hostilesList = $('<div class="patrol-hostiles"></div>');
-    const $addBtn = $('<button style="font-size:11px;margin-top:2px;">Add</button>');
-
-    $addBtn.on("click", function () {
-      const url = prompt("Hostile image URL:");
-      if (!url) {
-        return;
-      }
-
-      const $hostile = $('<div class="patrol-hostile"></div>');
-      const $img = $("<img>");
-      $img.attr("src", url);
-
-      const $removeHostile = $('<button class="remove-btn">X</button>');
-      $removeHostile.on("click", () => $hostile.remove());
-      $hostile.append($img, $removeHostile);
-      $hostilesList.append($hostile);
-    });
-
-    const srcList = patrolData["col" + i] || [];
-    srcList.forEach((src) => {
-      const $hostile = $('<div class="patrol-hostile"></div>');
-      const $img = $("<img>");
-      $img.attr("src", src);
-
-      const $removeHostile = $('<button class="remove-btn">X</button>');
-      $removeHostile.on("click", () => $hostile.remove());
-      $hostile.append($img, $removeHostile);
-      $hostilesList.append($hostile);
-    });
-
-    $col.append($colTitle, $hostilesList, $addBtn);
-    $cols.append($col);
-  }
-
-  $block.append($header, $cols);
-  $block.data("patrolIndex", index);
-  return $block;
-}
-
-function renumberPatrols() {
-  $("#patrolsContainer .patrol-block").each(function (idx) {
-    const $block = $(this);
-    const colorName = PATROL_COLORS[idx] || "Patrol " + (idx + 1);
-    $block.data("patrolIndex", idx);
-    $block.find(".patrol-header span").first().text(colorName + " patrol");
-  });
-}
-
-function collectPatrols() {
-  const result = [];
-
-  $("#patrolsContainer .patrol-block").each(function () {
-    const $block = $(this);
-    const $maxSelect = $block.find("select").first();
-    const patrolObj = {
-      maxNbr: parseInt($maxSelect.val() || "1", 10),
-      col0: [],
-      col1: [],
-      col2: []
-    };
-
-    $block.find(".patrol-hostiles").each(function (colIdx) {
-      const colList = patrolObj["col" + colIdx];
-      $(this).find("img").each(function () {
-        colList.push($(this).attr("src"));
-      });
-    });
-
-    result.push(patrolObj);
-  });
-
-  return result;
-}
-
-function loadPatrols(list) {
-  $("#patrolsContainer").empty();
-  if (!Array.isArray(list)) {
-    return;
-  }
-
-  list.forEach((patrol, idx) => {
-    $("#patrolsContainer").append(makePatrolBlock(patrol, idx));
-  });
-}
-
-function getNamedCharData() {
-  if (!$("#useNamedChar").prop("checked")) {
-    return null;
-  }
-
-  return {
-    name: $("#charName").val() || "",
-    hp: parseInt($("#charHP").val() || "0", 10),
-    move: parseInt($("#charMove").val() || "0", 10),
-    defenseDice: parseInt($("#charDefenseDice").val() || "0", 10),
-    attackDice: parseInt($("#charAttackDice").val() || "0", 10),
-    range: parseInt($("#charRange").val() || "0", 10),
-    badass: parseInt($("#charBadass").val() || "0", 10),
-    loot: parseInt($("#charLoot").val() || "0", 10)
-  };
-}
-
-function loadNamedCharData(data) {
-  if (!data) {
-    $("#useNamedChar").prop("checked", false);
-    $("#namedCharArea").addClass("hidden");
-    return;
-  }
-
-  $("#useNamedChar").prop("checked", true);
-  $("#namedCharArea").removeClass("hidden");
-  $("#charName").val(data.name || "");
-  $("#charHP").val(data.hp || 0);
-  $("#charMove").val(data.move || 0);
-  $("#charDefenseDice").val(data.defenseDice || 0);
-  $("#charAttackDice").val(data.attackDice || 0);
-  $("#charRange").val(data.range || 0);
-  $("#charBadass").val(data.badass || 0);
-  $("#charLoot").val(data.loot || 0);
-}
-
 function collectScenarioData() {
   const additionalObjectives = collectAdditionalObjectives();
   const firstSecondary = additionalObjectives.find((objective) => objective.kind === "secondary") || null;
   return {
     meta: {
       title: $("#scenarioTitle").val() || "",
+      chapter: $("#questChapter").val() || "",
+      questLabel: $("#questLabel").val() || "",
       visibility: DEFAULT_VISIBILITY,
       mainObjectiveTitle: $("#mainObjectiveTitle").val() || "",
       secondaryObjectiveTitle: firstSecondary?.title || ""
@@ -1937,11 +1910,8 @@ function collectScenarioData() {
     },
     grid: getGridState(),
     mapElements: collectMapElements(),
-    hostiles: {
-      mainReserve: collectMainReserve(),
-      patrols: collectPatrols()
-    },
-    namedCharacter: getNamedCharData()
+    hostiles: collectHostiles(),
+    namedEnemies: collectNamedEnemies()
   };
 }
 
@@ -1955,6 +1925,8 @@ function loadScenarioData(scenario) {
   updateGridSizeInputs();
   buildGrid();
   setScenarioTitle(scenario.meta?.title || "");
+  $("#questChapter").val(scenario.meta?.chapter || "");
+  $("#questLabel").val(scenario.meta?.questLabel || "");
   $("#mainObjectiveTitle").val(scenario.meta?.mainObjectiveTitle || "");
   setEditorHtml("introEditor", scenario.text?.intro || "");
   setEditorHtml("mainObjectiveEditor", scenario.text?.mainObjective || "");
@@ -1962,9 +1934,8 @@ function loadScenarioData(scenario) {
   loadAdditionalObjectives(scenario.objectives?.additional || [], scenario);
   loadGridState(scenario.grid || null);
   loadMapElements(scenario.mapElements || []);
-  loadMainReserve(scenario.hostiles?.mainReserve || []);
-  loadPatrols(scenario.hostiles?.patrols || []);
-  loadNamedCharData(scenario.namedCharacter || null);
+  loadHostiles(scenario.hostiles || null);
+  loadNamedEnemies(scenario.namedEnemies, scenario.namedCharacter || null);
 }
 
 function newScenario() {
@@ -1976,6 +1947,7 @@ function newScenario() {
   updateGridSizeInputs();
   buildGrid();
   setScenarioTitle("");
+  $("#questChapter, #questLabel").val("");
   $("#mainObjectiveTitle").val("");
   setEditorHtml("introEditor", "");
   setEditorHtml("mainObjectiveEditor", "");
@@ -1983,9 +1955,8 @@ function newScenario() {
   loadAdditionalObjectives([], null);
   loadGridState(null);
   $("#mapElements").empty();
-  $("#mainReserve").empty();
-  $("#patrolsContainer").empty();
-  loadNamedCharData(null);
+  resetHostiles();
+  loadNamedEnemies([]);
   clearSelection();
 }
 
@@ -2016,147 +1987,18 @@ function handleLoadJson(file) {
   reader.readAsText(file);
 }
 
-async function generateScenarioPdf() {
-  const scenario = collectScenarioData();
-  const mapEl = document.getElementById("mapOuter");
-  const pdfContainer = $("#pdfContainer");
-  pdfContainer.empty();
-  $("#loadingOverlay").css("display", "flex");
-
-  $("body").addClass("pdf-export");
-
-  try {
-    const canvas = await html2canvas(mapEl, {
-      useCORS: true,
-      allowTaint: false,
-      backgroundColor: null
-    });
-
-    const mapDataUrl = canvas.toDataURL("image/png");
-    const $content = $('<div style="font-family:Arial,sans-serif;font-size:11px;color:#000;padding:10px;"></div>');
-    const title = scenario.meta.title || "OrcQuest Scenario";
-    $content.append('<h1 style="font-size:18px;margin-bottom:4px;">' + title + "</h1>");
-    $content.append('<div style="font-size:11px;margin-bottom:10px;">Visibility: ' + scenario.meta.visibility + "</div>");
-
-    const $mapImg = $("<img>");
-    $mapImg.attr("src", mapDataUrl);
-    $mapImg.css({
-      width: "100%",
-      maxWidth: "700px",
-      border: "1px solid #333",
-      marginBottom: "10px"
-    });
-    $content.append($mapImg);
-
-    function addSection(titleText, html) {
-      if (!html) {
-        return;
-      }
-
-      $content.append('<h2 style="font-size:13px;margin:5px 0;">' + titleText + "</h2>");
-      const $div = $('<div style="margin-bottom:6px;"></div>');
-      $div.html(html);
-      $content.append($div);
-    }
-
-    function buildObjectiveSectionTitle(baseLabel, titleText) {
-      return titleText ? baseLabel + " - " + titleText : baseLabel;
-    }
-
-    addSection("Introduction", scenario.text.intro);
-    addSection(buildObjectiveSectionTitle("Main Objective", scenario.meta.mainObjectiveTitle || ""), scenario.text.mainObjective);
-    (scenario.objectives?.additional || []).forEach((objective) => {
-      const kindLabel = objective.kind === "optional" ? "Optional Objective" : "Secondary Objective";
-      addSection(buildObjectiveSectionTitle(kindLabel, objective.title || ""), objective.content);
-    });
-    if ((!scenario.objectives?.additional || !scenario.objectives.additional.length) &&
-      (scenario.meta.secondaryObjectiveTitle || scenario.text.secondaryObjective)) {
-      addSection(
-        buildObjectiveSectionTitle("Secondary Objective", scenario.meta.secondaryObjectiveTitle || ""),
-        scenario.text.secondaryObjective
-      );
-    }
-    addSection("Special Rules", scenario.text.specialRules);
-
-    if (scenario.hostiles.mainReserve?.length) {
-      let html = "<ul>";
-      scenario.hostiles.mainReserve.forEach((reserve) => {
-        html += "<li>" + (reserve.qty || 1) + " x " + (reserve.imgSrc || "") + "</li>";
-      });
-      html += "</ul>";
-      addSection("Main Reserve", html);
-    }
-
-    if (scenario.hostiles.patrols?.length) {
-      let html = "";
-
-      scenario.hostiles.patrols.forEach((patrol, idx) => {
-        const colorName = PATROL_COLORS[idx] || "Patrol " + (idx + 1);
-        html += "<strong>" + colorName + " (Max " + (patrol.maxNbr || 1) + ")</strong><br>";
-
-        function renderCol(name, list) {
-          if (!list || !list.length) {
-            return;
-          }
-
-          html += "&nbsp;&nbsp;Col " + name + ":<br><ul>";
-          list.forEach((src) => {
-            html += "<li>" + src + "</li>";
-          });
-          html += "</ul>";
-        }
-
-        renderCol("1", patrol.col0);
-        renderCol("2", patrol.col1);
-        renderCol("3", patrol.col2);
-        html += "<br>";
-      });
-
-      addSection("Patrols", html);
-    }
-
-    if (scenario.namedCharacter) {
-      const character = scenario.namedCharacter;
-      let html = "<ul>";
-      html += "<li>Name: " + (character.name || "") + "</li>";
-      html += "<li>HP: " + character.hp + "</li>";
-      html += "<li>Move: " + character.move + "</li>";
-      html += "<li>Defense dice: " + character.defenseDice + "</li>";
-      html += "<li>Attack dice: " + character.attackDice + "</li>";
-      html += "<li>Range: " + character.range + "</li>";
-      html += "<li>Badass rewards: " + character.badass + "</li>";
-      html += "<li>Loot cards: " + character.loot + "</li>";
-      html += "</ul>";
-      addSection("Named Character", html);
-    }
-
-    pdfContainer.append($content);
-
-    const options = {
-      margin: 10,
-      filename: (scenario.meta.title || "orcquest_scenario") + ".pdf",
-      image: { type: "jpeg", quality: 0.95 },
-      html2canvas: { scale: 2 },
-      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-    };
-
-    await html2pdf().from($content[0]).set(options).save();
-  } catch (error) {
-    console.error(error);
-    alert("Error generating PDF: " + error);
-  } finally {
-    $("body").removeClass("pdf-export");
-    $("#loadingOverlay").hide();
-  }
-}
-
 $(function () {
+  applyStoredTheme();
   updateThemeButton();
   $("#themeToggle").on("click", toggleTheme);
 
   initEditor("introEditor");
   initEditor("mainObjectiveEditor");
   initEditor("specialRulesEditor");
+
+  initHostilesUI();
+  initNamedEnemiesUI();
+  initSideSections();
 
   refreshToolbox();
   buildGrid();
@@ -2244,13 +2086,17 @@ $(function () {
     isPainting = false;
   });
 
+  // Picking a colour implies you want to paint with it.
   $(".color-btn").on("click", function () {
-    currentPathColor = $(this).data("path");
+    setPathColor($(this).data("path"));
+    setPathEditMode(true);
   });
 
   $("#editPathsToggle").on("change", function () {
     setPathEditMode($(this).prop("checked"));
   });
+
+  $("#btnZoomFit").on("click", fitZoomToBoard);
 
   $("#zoomRange").on("input", function () {
     const val = parseInt(this.value, 10) || 100;
@@ -2307,9 +2153,21 @@ $(function () {
     }
   });
 
-  $("#mapOuter").droppable({
+  // The drop target is the (unscaled) viewport, not #mapOuter: jQuery UI
+  // measures droppables by their layout size, which ignores the zoom
+  // transform, so above 100% zoom the right/bottom of the map rejected drops.
+  // Use the pointer, and only accept drops that land on the drawn map.
+  $("#mapZoomWrapper").droppable({
     accept: ".tool-element",
+    tolerance: "pointer",
     drop: function (event, ui) {
+      const pointer = getEventClientPoint(event);
+      const mapRect = document.getElementById("mapOuter").getBoundingClientRect();
+      if (pointer && (pointer.x < mapRect.left || pointer.x > mapRect.right ||
+          pointer.y < mapRect.top || pointer.y > mapRect.bottom)) {
+        return;
+      }
+
       const type = ui.draggable.data("type") || "tile";
       const img = ui.draggable.find("img").attr("src");
       const assetId = ui.draggable.data("assetId") || null;
@@ -2400,6 +2258,32 @@ $(function () {
   $(document).on("keydown", function (event) {
     const key = (event.key || "").toLowerCase();
     const ctrl = event.ctrlKey || event.metaKey;
+    const overlayOpen = isNamedEnemyEditorOpen() || !$("#printPreview").hasClass("hidden");
+
+    if (isPatrolEditorOpen() || isReserveEditorOpen()) {
+      // undo/redo stay live in the hostile editors; map shortcuts do not
+      if (event.key === "Escape") {
+        closePatrolEditor();
+        closeReserveEditor();
+        return;
+      }
+      if (!ctrl || isTextEntryTarget(event.target) || !(key === "z" || key === "y")) {
+        return;
+      }
+    }
+
+    if (event.key === "Escape" && overlayOpen) {
+      if (isNamedEnemyEditorOpen()) {
+        closeNamedEnemyEditor();
+      } else {
+        closeQuestPrintPreview();
+      }
+      return;
+    }
+
+    if (overlayOpen) {
+      return;
+    }
 
     if (ctrl && key === "z" && !event.shiftKey) {
       if (isTextEntryTarget(event.target)) {
@@ -2453,28 +2337,13 @@ $(function () {
     if (key === "r" && selectedElement) {
       event.preventDefault();
       rotateMapElement(selectedElement);
-    }
-  });
-
-  $("#btnAddMainReserve").on("click", function () {
-    const url = prompt("Hostile image URL (or leave blank for placeholder):");
-    const hostile = { imgSrc: url || "hostile_placeholder.png", qty: 1 };
-    $("#mainReserve").append(makeReserveItem(hostile));
-  });
-
-  $("#btnAddPatrol").on("click", function () {
-    const count = $("#patrolsContainer .patrol-block").length;
-    if (count >= 3) {
-      alert("Maximum of 3 patrols.");
       return;
     }
 
-    const data = { maxNbr: 1, col0: [], col1: [], col2: [] };
-    $("#patrolsContainer").append(makePatrolBlock(data, count));
-  });
-
-  $("#useNamedChar").on("change", function () {
-    $("#namedCharArea").toggleClass("hidden", !$(this).prop("checked"));
+    if (key === "p" && !ctrl && !event.altKey) {
+      event.preventDefault();
+      setPathEditMode(!$("#editPathsToggle").prop("checked"));
+    }
   });
 
   $("#btnNew").on("click", function () {
@@ -2530,6 +2399,10 @@ $(function () {
     downloadObjectAsJson(scenario, name.replace(/\s+/g, "_").toLowerCase());
   });
 
+  $("#btnOpenJson").on("click", function () {
+    $("#loadJsonInput").trigger("click");
+  });
+
   $("#loadJsonInput").on("change", function () {
     const file = this.files[0];
     if (!file) {
@@ -2540,7 +2413,7 @@ $(function () {
     $(this).val("");
   });
 
-  $("#btnDownloadPdf").on("click", generateScenarioPdf);
+  initQuestPdfUI();
 
   try {
     enforceTileLimits = window.localStorage.getItem(TILE_LIMITS_STORAGE_KEY) === "1";

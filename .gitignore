@@ -40,3 +40,7 @@ coverage/
 
 # Local game assets
 images/
+
+# Reference rule/quest books (copyrighted, local only)
+OrcQuestWarpath-QuestBook.pdf
+OrcQuestWarpath-RuleBook.pdf

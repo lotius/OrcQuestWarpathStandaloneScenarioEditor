@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OrcQuest Scenario Editor (Standalone)</title>
+  <title>OrcQuest Warpath - Quest Editor</title>
 
   <script src="vendor/jquery/jquery-3.7.1.min.js"></script>
   <script src="vendor/jquery-ui/jquery-ui-1.13.3.min.js"></script>
@@ -12,41 +12,38 @@
   <link href="vendor/quill/quill-1.3.7.snow.css" rel="stylesheet">
   <script src="vendor/quill/quill-1.3.7.min.js"></script>
 
-  <script src="vendor/html2canvas/html2canvas-1.4.1.min.js"></script>
-  <script src="vendor/html2pdf/html2pdf-0.10.1.bundle.min.js"></script>
-
   <link rel="stylesheet" href="styles/editor.css">
 </head>
-<body data-theme="dark">
-  <header>
-    <h1>OrcQuest Scenario Editor (Standalone)</h1>
+<body data-theme="parchment">
+  <header id="appHeader">
+    <h1 class="brand">
+      <span class="brand-main">OrcQuest</span>
+      <span class="brand-sub">Warpath &middot; Quest Editor</span>
+    </h1>
     <div id="headerTitleGroup">
       <label for="scenarioTitle" class="header-field-label">Title</label>
       <input type="text" id="scenarioTitle" placeholder="Quest Title">
-      <button id="btnOpenQuestInfo" type="button">Quest Information</button>
+      <button id="btnOpenQuestInfo" type="button" class="btn-accent" title="Introduction, objectives, special rules, chapter labels">Quest Information</button>
     </div>
 
     <div id="headerActions">
-      <div class="header-action-group header-action-group-primary">
-        <button id="btnNew">New</button>
-        <div class="header-actions-divider" aria-hidden="true"></div>
-        <button id="btnUndo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button>
-        <button id="btnRedo" type="button" title="Redo (Ctrl+Y)" disabled>Redo</button>
-        <div class="header-actions-divider" aria-hidden="true"></div>
-        <label class="file-input-label">
-          Load JSON
-          <input type="file" id="loadJsonInput" accept="application/json">
-        </label>
-        <button id="btnSaveJson">Save JSON</button>
+      <div class="btn-group" role="group" aria-label="File">
+        <button id="btnNew" type="button" title="Start a new, empty quest">New</button>
+        <button id="btnOpenJson" type="button" title="Open a saved quest (.json)">Open&hellip;</button>
+        <button id="btnSaveJson" type="button" title="Download the quest as a .json file">Save</button>
+        <input type="file" id="loadJsonInput" accept="application/json,.json" hidden>
       </div>
 
-      <div class="header-actions-divider" aria-hidden="true"></div>
+      <div class="btn-group" role="group" aria-label="History">
+        <button id="btnUndo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button>
+        <button id="btnRedo" type="button" title="Redo (Ctrl+Y)" disabled>Redo</button>
+      </div>
 
-      <div class="header-action-group header-action-group-secondary">
-        <button id="btnDownloadPdf">Generate PDF</button>
-        <div class="header-actions-divider" aria-hidden="true"></div>
-        <button id="btnOpenManual">User Manual</button>
-        <button id="themeToggle">Light Mode</button>
+      <button id="btnDownloadPdf" type="button" class="btn-primary" title="Lay the quest out as Quest Book pages and save as PDF">Quest Book PDF</button>
+
+      <div class="btn-group btn-group-quiet" role="group" aria-label="Help and appearance">
+        <button id="btnOpenManual" type="button" title="User manual">Manual</button>
+        <button id="themeToggle" type="button" title="Switch between parchment and dungeon themes">Dungeon Mode</button>
       </div>
     </div>
   </header>
@@ -55,49 +52,42 @@
     <div class="panel" id="centerPanel">
       <div id="mapAreaWrapper">
         <div id="mapWorkspace">
-          <h2>Map & Path Grid</h2>
-
           <div id="mapToolbar">
-            <div class="toolbar-cell toolbar-cell-path">
-              <span class="toolbar-label">Path color:</span>
-              <div class="color-btn color-blue" data-path="blue" title="Blue patrol"></div>
-              <div class="color-btn color-yellow" data-path="yellow" title="Yellow patrol"></div>
-              <div class="color-btn color-red" data-path="red" title="Red patrol"></div>
-              <div class="color-btn color-green" data-path="green" title="Point of Interest"></div>
-              <div class="color-btn color-clear" data-path="clear" title="Clear cell"></div>
+            <h2 class="panel-heading toolbar-heading">Map</h2>
 
-              <label class="toolbar-checkbox">
-                <input type="checkbox" id="editPathsToggle">
-                Edit paths
-              </label>
+            <div class="toolbar-group" role="group" aria-labelledby="tbPathsCaption">
+              <span class="toolbar-caption" id="tbPathsCaption">Paint paths</span>
+              <div class="toolbar-row">
+                <label class="toolbar-toggle" title="Paint mode (P): click and drag on the map to paint cells">
+                  <input type="checkbox" id="editPathsToggle">
+                  <span>Paint</span>
+                </label>
+                <div class="color-btn color-blue active" data-path="blue" title="Blue patrol path"></div>
+                <div class="color-btn color-yellow" data-path="yellow" title="Yellow patrol path"></div>
+                <div class="color-btn color-red" data-path="red" title="Red patrol path"></div>
+                <div class="color-btn color-green" data-path="green" title="Point of interest"></div>
+                <div class="color-btn color-clear" data-path="clear" title="Eraser: clear cells"></div>
+              </div>
             </div>
 
-            <div id="mapToolbarDivider" aria-hidden="true"></div>
-
-            <div class="toolbar-cell toolbar-cell-grid-inputs">
-              <span class="toolbar-label">Grid</span>
-              <input type="number" id="gridColsInput" class="toolbar-grid-input" min="1" value="40" aria-label="Grid columns">
-              <span class="toolbar-label">x</span>
-              <input type="number" id="gridRowsInput" class="toolbar-grid-input" min="1" value="35" aria-label="Grid rows">
+            <div class="toolbar-group" role="group" aria-labelledby="tbViewCaption">
+              <span class="toolbar-caption" id="tbViewCaption">Zoom</span>
+              <div class="toolbar-row">
+                <input type="range" id="zoomRange" min="25" max="200" value="100" aria-label="Zoom">
+                <span id="zoomValueLabel" class="toolbar-zoom-value">100%</span>
+                <button id="btnZoomFit" type="button" title="Zoom to fit the whole board">Fit</button>
+              </div>
             </div>
 
-            <div class="toolbar-cell toolbar-cell-zoom">
-              <span class="toolbar-label">Zoom</span>
-              <input type="range" id="zoomRange" min="50" max="200" value="100">
-              <span id="zoomValueLabel" class="toolbar-zoom-value">100%</span>
-            </div>
-
-            <div class="toolbar-cell toolbar-cell-grid-buttons">
-              <button id="btnApplyGridSize" type="button">Resize Grid</button>
-              <button id="btnCompactMap" type="button">Compact Map</button>
-              <label class="toolbar-checkbox" title="Each physical map tile (e.g. 01A/01B) can only be placed once">
-                <input type="checkbox" id="enforceTileLimitsToggle">
-                Enforce tile limits
-              </label>
-              <label class="toolbar-checkbox" title="Block placing a component once its physical copies (from the game's component list) are all on the board">
-                <input type="checkbox" id="enforceComponentLimitsToggle">
-                Enforce component limits
-              </label>
+            <div class="toolbar-group" role="group" aria-labelledby="tbBoardCaption">
+              <span class="toolbar-caption" id="tbBoardCaption">Board size (cells)</span>
+              <div class="toolbar-row">
+                <input type="number" id="gridColsInput" class="toolbar-grid-input" min="1" value="40" aria-label="Grid columns">
+                <span class="toolbar-label">&times;</span>
+                <input type="number" id="gridRowsInput" class="toolbar-grid-input" min="1" value="35" aria-label="Grid rows">
+                <button id="btnApplyGridSize" type="button" title="Apply the new board size">Resize</button>
+                <button id="btnCompactMap" type="button" title="Shift everything up and left as far as it will go">Compact</button>
+              </div>
             </div>
           </div>
 
@@ -112,10 +102,23 @@
         <div id="toolboxDock">
           <div id="toolboxShell">
             <div id="toolboxControls">
-              <input type="text" id="toolboxSearch" placeholder="Search tiles and pieces">
-              <select id="toolboxExpansionFilter" class="toolbox-expansion-filter" aria-label="Filter by expansion">
-                <option value="">All expansions</option>
-              </select>
+              <div class="toolbox-controls-row">
+                <input type="search" id="toolboxSearch" placeholder="Search tiles and pieces" aria-label="Search tiles and pieces">
+                <select id="toolboxExpansionFilter" class="toolbox-expansion-filter" aria-label="Filter by expansion">
+                  <option value="">All expansions</option>
+                </select>
+                <div class="toolbox-limits" role="group" aria-label="Placement limits">
+                  <span class="toolbar-caption">Limit to box</span>
+                  <label class="toolbar-checkbox" title="Each physical map tile (e.g. 01A/01B) can only be placed once">
+                    <input type="checkbox" id="enforceTileLimitsToggle">
+                    Tiles
+                  </label>
+                  <label class="toolbar-checkbox" title="Block placing a component once its physical copies (from the game's component list) are all on the board">
+                    <input type="checkbox" id="enforceComponentLimitsToggle">
+                    Components
+                  </label>
+                </div>
+              </div>
               <div id="toolboxFilterBar"></div>
             </div>
             <div id="toolbox"></div>
@@ -125,55 +128,36 @@
     </div>
 
     <div class="panel" id="rightPanel">
-      <h2>Hostiles & Named Character</h2>
-
-      <div class="section-block">
-        <div class="subheading">Main Reserve</div>
-        <div id="mainReserve"></div>
-        <button id="btnAddMainReserve">Add hostile</button>
-      </div>
-
-      <div class="section-block">
-        <div class="subheading">Patrols (up to 3)</div>
-        <div id="patrolsContainer"></div>
-        <button id="btnAddPatrol">Add patrol</button>
-      </div>
-
-      <div class="section-block">
-        <div class="subheading">Named Character</div>
-        <label>
-          <input type="checkbox" id="useNamedChar">
-          Use named character
-        </label>
-
-        <div id="namedCharArea" class="hidden">
-          <label for="charName">Name</label>
-          <input type="text" id="charName">
-
-          <div class="named-grid">
-            <label for="charHP">HP</label>
-            <input type="number" id="charHP" class="small-input" value="6">
-
-            <label for="charMove">Move</label>
-            <input type="number" id="charMove" class="small-input" value="6">
-
-            <label for="charDefenseDice">Defense dice</label>
-            <input type="number" id="charDefenseDice" class="small-input" value="2">
-
-            <label for="charAttackDice">Attack dice</label>
-            <input type="number" id="charAttackDice" class="small-input" value="3">
-
-            <label for="charRange">Range</label>
-            <input type="number" id="charRange" class="small-input" value="1">
-
-            <label for="charBadass">Badass reward</label>
-            <input type="number" id="charBadass" class="small-input" value="1">
-
-            <label for="charLoot">Loot cards</label>
-            <input type="number" id="charLoot" class="small-input" value="1">
+      <div class="side-panel-title">Hostiles</div>
+      <section class="side-section" data-section="reserves">
+        <h2 class="panel-heading side-section-toggle" tabindex="0" role="button" aria-expanded="true">Reserves</h2>
+        <div class="side-section-body">
+          <div id="reserveSummary" title="Click to edit reserves"></div>
+          <div class="side-actions">
+            <button id="btnEditReserves" type="button" class="btn-accent">Edit reserves</button>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section class="side-section" data-section="patrols">
+        <h2 class="panel-heading side-section-toggle" tabindex="0" role="button" aria-expanded="true">Patrols</h2>
+        <div class="side-section-body">
+          <div id="patrolSummary" title="Click to edit patrols"></div>
+          <div class="side-actions">
+            <button id="btnEditPatrols" type="button" class="btn-accent">Edit patrols</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="side-section" data-section="named">
+        <h2 class="panel-heading side-section-toggle" tabindex="0" role="button" aria-expanded="true">Named Enemies</h2>
+        <div class="side-section-body">
+          <div id="namedEnemyList"></div>
+          <div class="side-actions">
+            <button id="btnAddNamedEnemy" type="button">+ New named enemy</button>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -189,6 +173,16 @@
             <label for="scenarioTitleModal">Title</label>
             <input type="text" id="scenarioTitleModal" placeholder="Quest Title">
           </div>
+          <div class="quest-info-labels">
+            <div class="quest-field">
+              <label for="questChapter">Chapter (running head)</label>
+              <input type="text" id="questChapter" placeholder="e.g. Chapter 01">
+            </div>
+            <div class="quest-field">
+              <label for="questLabel">Quest label (map page head)</label>
+              <input type="text" id="questLabel" placeholder="e.g. Quest 01">
+            </div>
+          </div>
         </div>
 
         <div class="quest-editor-section">
@@ -199,7 +193,7 @@
         <div class="quest-editor-section">
           <div class="quest-field">
             <label for="mainObjectiveTitle">Main Objective</label>
-            <input type="text" id="mainObjectiveTitle" placeholder="Main objective heading">
+            <input type="text" id="mainObjectiveTitle" placeholder="Objective name, e.g. Fight!">
           </div>
           <label>Main Objective Details</label>
           <div id="mainObjectiveEditor" class="rich-editor"></div>
@@ -251,25 +245,29 @@
         <p>Use the <strong>Quest Information</strong> button in the header to open the writing window. The header title and modal title are linked, so changing one updates the other. In the modal you can write the introduction, main objective details, special rules, and add as many secondary or optional objectives as you need.</p>
 
         <h3>2. Build The Map</h3>
-        <p>Use the center panel to drag map tiles and placeable pieces onto the grid. The bottom dock contains search, category filters, an optional <strong>Recent</strong> filter, and the asset trays. Map tiles always sit underneath other placed pieces and underneath painted paths.</p>
+        <p>Use the center panel to drag map tiles and placeable pieces onto the grid. The bottom dock contains search, an expansion filter, category filters (including <strong>Recent</strong>), and the asset trays. Map tiles always sit underneath other placed pieces and underneath painted paths.</p>
+        <p><strong>Limit to box</strong> (in the dock) keeps you to what is physically in the box: <em>Tiles</em> allows each double-sided tile once, <em>Components</em> caps every piece at its printed count. Exhausted items are dimmed.</p>
 
         <h3>3. Move, Rotate, And Remove Pieces</h3>
-        <p>Drag placed elements to reposition them. Right-click a placed element to rotate it by 90 degrees. Use the controls shown on the selected element to remove it. If you try to place or move something into an occupied space, the editor will try to snap it to the nearest valid grid position instead.</p>
+        <p>Drag placed elements to reposition them. Right-click a placed element (or press <strong>R</strong>) to rotate it by 90 degrees, press <strong>F</strong> to flip a tile to its other side, and <strong>Delete</strong> to remove it. Doors and walls sit on the edge of the square you drop them in, straddling the wall line like the real tokens: a door starts on the top edge (the double door on the left edge) and each rotation moves it to the next edge clockwise. If you try to place or move something into an occupied space, the editor will try to snap it to the nearest valid grid position instead.</p>
 
         <h3>4. Paint Paths And Points Of Interest</h3>
-        <p>Choose a path color, enable <strong>Edit paths</strong>, then click and drag across the grid. Blue, yellow, and red are patrol colors, green can be used for points of interest, and the clear option removes painted cells.</p>
+        <p>Pick a colour under <strong>Paint paths</strong> (this switches <strong>Paint</strong> on), then click and drag across the grid. Blue, yellow, and red are patrol colours, green marks points of interest, and the dashed eraser clears cells. Press <strong>P</strong> to toggle painting; while it is on, placed pieces cannot be dragged.</p>
 
         <h3>5. Adjust Zoom And Grid Size</h3>
-        <p>Use the zoom slider to change the map magnification and read the current zoom percentage beside it. Use the grid X and Y inputs with <strong>Resize Grid</strong> to change board size. If shrinking the board would cut off content, the editor will warn you first. <strong>Compact Map</strong> shifts everything as far up and left as possible so it is easier to reduce the grid without losing content.</p>
+        <p>Use the zoom slider to change the map magnification, or <strong>Fit</strong> to show the whole board. Under <strong>Board size</strong>, enter columns and rows and click <strong>Resize</strong>. If shrinking the board would cut off content, the editor will warn you first. <strong>Compact</strong> shifts everything as far up and left as possible so it is easier to reduce the grid without losing content.</p>
 
-        <h3>6. Add Hostiles And Named Characters</h3>
-        <p>Use the right panel to add main reserve enemies, create up to three patrol groups, and optionally define a named character with stats. These values are included in saved JSON files and exported PDFs.</p>
+        <h3>6. Reserves, Patrols And Named Enemies</h3>
+        <p>The right panel shows the hostiles as they will print in the Quest Book. Click a section heading to collapse or expand it.</p>
+        <p>Reserves are edited in their own window: click <strong>Edit reserves</strong> (or the reserve box in the side panel). Drag enemy tokens from the tray on the left into the green reserve box; dropping the same enemy again raises its count, and you can type the count directly. Add extra main reserves (e.g. Outdoor / Indoor) or secondary reserves with a spawn-zone letter. A count turns red when it exceeds the copies in the box.</p>
+        <p>Patrols are edited in their own window: click <strong>Edit patrols</strong> (or the patrol preview in the side panel). Each patrol has a black header (colour and maximum number of patrols) and three pennants: the formation at the <strong>Yellow</strong>, <strong>Orange</strong> and <strong>Red</strong> alert levels. Drop tokens into the slots; drag between slots to move or swap, hold Ctrl while dropping to copy, and drag a token off the formation to remove it.</p>
+        <p><strong>Named Enemies</strong> opens a card editor with a live preview of the enemy card: attacks with dice, defense, reaction, abilities, activation behaviour per alert colour, health, movement, loot and badass rewards, an optional relic card, and special rules (one <em>Name: description</em> per line) that are printed in the Special Rules section.</p>
 
         <h3>7. Save And Reload Quests</h3>
-        <p>Click <strong>Save JSON</strong> to save your current quest. A quest title is required before JSON can be saved. Use <strong>Load JSON</strong> to reopen a saved quest and restore the text, map, paths, board size, objectives, hostiles, and named character data.</p>
+        <p>Click <strong>Save</strong> to download your current quest as a .json file. A quest title is required before saving. Use <strong>Open&hellip;</strong> to reopen a saved quest (the <code>samples/</code> folder has three to start from) and restore the text, map, paths, board size, objectives, hostiles, and named character data.</p>
 
-        <h3>8. Export A PDF</h3>
-        <p>Click <strong>Generate PDF</strong> to create a PDF snapshot of the quest. The export includes the map image, quest text sections, hostile reserve, patrol information, and named character details.</p>
+        <h3>8. Export A Quest Book PDF</h3>
+        <p>Click <strong>Quest Book PDF</strong> to lay the quest out as Quest Book pages: a briefing page (introduction, reserves, patrols, objectives) and a map page (map, tile list, named enemy cards, component list, special rules). Long quests continue onto extra pages automatically. Click <strong>Print / Save as PDF</strong> and choose <em>Save as PDF</em>, paper size Letter, margins None. Set the chapter and quest labels in Quest Information.</p>
 
         <h3>9. Recommended Workflow</h3>
         <p>Set the quest title, build the map, paint paths, write the quest information, fill out reserve and patrol details, save a JSON working file, and then export a PDF when you want a printable version.</p>
@@ -295,10 +293,165 @@
   </div>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <div id="loadingOverlay">Generating PDF...</div>
-  <div id="pdfContainer"></div>
+  <div id="namedEnemyModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-enemy" role="dialog" aria-modal="true" aria-labelledby="namedEnemyModalTitle">
+      <div class="modal-header">
+        <h2 id="namedEnemyModalTitle">Named Enemy</h2>
+        <button id="btnCloseNamedEnemy" type="button">Close</button>
+      </div>
+      <div class="modal-body ne-editor-layout">
+        <form id="namedEnemyForm" class="ne-form" onsubmit="return false">
+          <fieldset>
+            <legend>Identity</legend>
+            <div class="ne-form-grid">
+              <label>Name<input type="text" id="neName" placeholder="Isabella"></label>
+              <label>Title<input type="text" id="neTitle" placeholder="The Witch"></label>
+              <label>Enemy type<input type="text" id="neType" placeholder="Peasant"></label>
+            </div>
+            <span class="ne-label-block">Presence token</span>
+            <div id="neTokenPicker" class="ne-token-picker"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Attacks</legend>
+            <p class="ne-form-hint">Click a die to change its colour (white, grey, black); right-click removes it.</p>
+            <div id="neAttacks"></div>
+            <button type="button" id="neAddAttack">+ Add attack</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Defense, Reaction &amp; Abilities</legend>
+            <span class="ne-label-block">Defense dice</span>
+            <div id="neDefenseDice"></div>
+            <label>Defense notes / immunities (one per line)<textarea id="neDefenseNotes" rows="2" placeholder="Afflictions"></textarea></label>
+            <label>Reaction (one per line)<textarea id="neReaction" rows="2" placeholder="Bewitching Look"></textarea></label>
+            <label>Abilities (one per line, empty shows ~)<textarea id="neAbilities" rows="2" placeholder="Authority"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Activation</legend>
+            <label>Activation die
+              <select id="neActivationDie">
+                <option value="white">White</option>
+                <option value="grey">Grey</option>
+                <option value="black">Black</option>
+              </select>
+            </label>
+            <div class="ne-form-tiers">
+              <label class="ne-tier-label ne-tier-label-yellow">Yellow result<textarea id="neActYellow" rows="2"></textarea></label>
+              <label class="ne-tier-label ne-tier-label-orange">Orange result<textarea id="neActOrange" rows="2"></textarea></label>
+              <label class="ne-tier-label ne-tier-label-red">Red result<textarea id="neActRed" rows="2"></textarea></label>
+            </div>
+            <p class="ne-form-hint">Start a line with + to indent it under the previous one (e.g. "+ Disoriented").</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Stats &amp; Rewards</legend>
+            <div class="ne-form-grid ne-form-grid-stats">
+              <label>Health<input type="number" id="neHealth" min="0" max="99"></label>
+              <label>Health colour
+                <select id="neHealthColor">
+                  <option value="yellow">Yellow</option>
+                  <option value="orange">Orange</option>
+                  <option value="red">Red</option>
+                </select>
+              </label>
+              <label>Movement<input type="number" id="neMove" min="0" max="20"></label>
+              <label>Loot cards<input type="text" id="neLoot" maxlength="3"></label>
+              <label>Badass points<input type="number" id="neBadass" min="0" max="20"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Relic Card</legend>
+            <label class="ne-check"><input type="checkbox" id="neRelicEnabled"> Show a relic card reward next to the enemy card</label>
+            <div id="neRelicFields" class="ne-form-grid hidden">
+              <label>Relic name<input type="text" id="neRelicName" placeholder="Blue Eye"></label>
+              <label>Subtitle<input type="text" id="neRelicSubtitle" placeholder="of Isabella"></label>
+              <label class="ne-span-all">Effect<input type="text" id="neRelicText" placeholder="Range +2 for Magic Attacks"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Special Rules</legend>
+            <label>One rule per line, as <em>Name: description</em><textarea id="neRules" rows="3" placeholder="Bewitching Look: Inflict Disoriented to all Heroes in Line of Sight."></textarea></label>
+          </fieldset>
+        </form>
+
+        <div class="ne-preview-pane">
+          <div class="ne-preview-label">Card preview</div>
+          <div id="nePreview" class="ne-preview-paper"></div>
+          <div class="modal-actions">
+            <button id="btnSaveNamedEnemy" type="button" class="btn-primary">Save enemy</button>
+            <button id="btnCancelNamedEnemy" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="reserveModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-reserve" role="dialog" aria-modal="true" aria-labelledby="reserveModalTitle">
+      <div class="modal-header">
+        <h2 id="reserveModalTitle">Reserve Editor</h2>
+        <button id="btnCloseReserves" type="button" class="btn-primary">Done</button>
+      </div>
+      <div class="modal-body patrol-editor-layout reserve-editor-layout">
+        <aside class="patrol-editor-tray">
+          <h3>Enemy Tokens</h3>
+          <input type="text" id="reserveTraySearch" placeholder="Search enemies" aria-label="Search enemy tokens">
+          <div id="reserveTray" class="enemy-tray"></div>
+        </aside>
+        <section class="reserve-editor-main">
+          <p class="side-hint">Drag tokens from the left into a reserve. Dropping an enemy that is already there raises its count; type in a count to change it. Drag a token between reserves to move it, hold Ctrl while dropping to copy, and drag it out of the box to remove it. Secondary reserves take a spawn-zone letter. Ctrl+Z undoes.</p>
+          <div id="reserveEditor"></div>
+          <div class="side-actions reserve-editor-actions">
+            <button id="btnAddMainReserve" type="button">+ Main reserve</button>
+            <button id="btnAddSecondaryReserve" type="button">+ Secondary reserve</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="patrolModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-patrol" role="dialog" aria-modal="true" aria-labelledby="patrolModalTitle">
+      <div class="modal-header">
+        <h2 id="patrolModalTitle">Patrol Editor</h2>
+        <button id="btnClosePatrols" type="button" class="btn-primary">Done</button>
+      </div>
+      <div class="modal-body patrol-editor-layout">
+        <aside class="patrol-editor-tray">
+          <h3>Enemy Tokens</h3>
+          <input type="text" id="patrolTraySearch" placeholder="Search enemies" aria-label="Search enemy tokens">
+          <div id="patrolTray" class="enemy-tray"></div>
+        </aside>
+        <section class="patrol-editor-main">
+          <p class="side-hint">Each patrol shows its formation at the <strong>Yellow</strong>, <strong>Orange</strong> and <strong>Red</strong> alert levels. Drag tokens from the left into the slots. Drag between slots to move or swap, hold Ctrl while dropping to copy, and drag a token off the formation to remove it. Ctrl+Z undoes.</p>
+          <div id="patrolsContainer"></div>
+          <div class="side-actions">
+            <button id="btnAddPatrol" type="button">+ Add patrol</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="printPreview" class="hidden" aria-hidden="true">
+    <div class="print-toolbar">
+      <span class="print-toolbar-title">Quest Book Preview</span>
+      <span id="printPageCount" class="print-page-count"></span>
+      <span class="print-hint">In the print dialog choose <strong>Save as PDF</strong>, paper <strong>Letter</strong>, margins <strong>None</strong>, and keep <strong>Background graphics</strong> on.</span>
+      <button id="btnPrintQuest" type="button" class="btn-primary">Print / Save as PDF</button>
+      <button id="btnClosePrintPreview" type="button">Close</button>
+    </div>
+    <div id="printStage"></div>
+  </div>
 
   <script src="scripts/asset-manifest.js"></script>
+  <script src="scripts/hostiles.js"></script>
+  <script src="scripts/named-enemies.js"></script>
+  <script src="scripts/quest-pdf.js"></script>
   <script src="scripts/app.js"></script>
 </body>
 </html>

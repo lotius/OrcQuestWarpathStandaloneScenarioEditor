@@ -162,21 +162,17 @@ Grid:
 
 `Compact Map` shifts all placed elements and painted paths as far up and left as possible while preserving their relative layout.
 
-### Hostiles And Named Character
+### Reserves, Patrols And Named Enemies
 
-The right panel is used for scenario-side hostile setup.
+The right panel is laid out like the Quest Book.
 
-Current controls allow you to:
-
-- add main reserve hostiles
-- create up to three patrol groups
-- set the max number for each patrol
-- add hostile images to each patrol column
-- optionally define a named character and its stats
+- **Reserves**: the side panel shows the green reserve box read-only; click it or **Edit reserves** to open the Reserve Editor window, which has a searchable tray of enemy tokens beside a large reserve box. Drop an enemy to add it; dropping the same enemy again raises its count, or type the count. Add extra main reserves (e.g. "Outdoor Main Reserve") or secondary reserves with a spawn-zone letter. A count turns red when it exceeds the physical copies in the box (from the component data).
+- **Patrols**: the side panel shows a read-only preview; click it or **Edit patrols** to open the Patrol Editor window. Each patrol has a black header bar (colour, maximum number of patrols) and three pennants: the formation at the Yellow, Orange and Red alert levels. Drag tokens from the window's tray into slots, drag between slots to move or swap, hold Ctrl while dropping to copy, drag a token off to remove it.
+- **Named Enemies**: create any number of custom enemy cards. The editor shows a live preview of the card (attacks with dice and range, defense, reaction, abilities, activation die with yellow/orange/red behaviours, health and its colour, movement, loot, badass points, an optional relic card, and special rules written as `Name: description`, one per line).
 
 ### Saving And Reloading
 
-Use `Save JSON` to save your work and `Load JSON` to reopen it later.
+Use **Save** to save your work as a .json file and **Open…** to reopen it later.
 
 The saved JSON includes:
 
@@ -193,35 +189,13 @@ If the quest title is blank when saving JSON, the editor shows a centered toast 
 
 ### PDF Export
 
-Use `Generate PDF` to create a PDF version of the quest.
+`Quest Book PDF` lays the quest out as Quest Book pages in a preview window:
 
-The export currently includes:
+- briefing page: chapter running head, quest title, introduction with drop cap, reserve box, patrol bars, main / secondary / optional objectives
+- map page: the map, the map-tile plates used (sized by tile), named enemy cards, the component list (every door, furniture piece and token on the map, counted), and the special rules (including each named enemy's rules)
+- long quests continue onto extra pages automatically
 
-- quest title
-- map snapshot
-- introduction
-- main objective
-- secondary and optional objectives
-- special rules
-- main reserve
-- patrol information
-- named character information
-
-The long-term tile-number and quantity summary is still planned but not fully implemented yet.
-
-## Recommended Workflow
-
-1. Set the quest title.
-2. Build the map with tiles and pieces.
-3. Paint patrol paths and points of interest.
-4. Open `Quest Information` and write the quest text.
-5. Add reserve, patrol, and named character data.
-6. Save the quest as JSON.
-7. Export the quest as a PDF when ready.
-
-If you add, remove, or rename asset files, regenerate the manifest before reopening the editor.
-
-## Technical Notes
+Click `Print / Save as PDF`, then pick **Save as PDF**, paper **Letter**, margins **None**, with background graphics on. Set the running heads with the Chapter and Quest label fields in Quest Information.
 
 ### Project Structure
 
@@ -302,14 +276,23 @@ The editor uses vendored local copies of:
 - jQuery
 - jQuery UI
 - Quill
-- html2canvas
-- html2pdf.js
+- Metal Mania and Noticia Text fonts (SIL Open Font License, `vendor/fonts`)
+- html2canvas / html2pdf.js (no longer loaded; the Quest Book export prints real DOM pages instead)
 
 ### Current Limitations
 
-- hostile and patrol pickers are still prompt-based rather than fully integrated with the local asset browser
-- PDF export is still basic and does not yet produce the full tile-requirement summary
+- the Quest Book PDF goes through the browser's print dialog (choose Save as PDF, Letter, margins None); a one-click download is not possible from `file://` because Chrome taints canvases that contain local images
 - hero art and some monster enemies are not yet matched to their canonical characters, so they carry no expansion/limit data
+
+## Sample Quests
+
+`samples/` holds three complete example quests built from Core Box tiles, in the style of the Quest Book. Open one with `Load JSON`:
+
+- `01_millbrook_ablaze.json`: outdoor farmstead raid, one blue patrol, spawn zone A, named enemy Old Maggot
+- `02_the_bell_of_ashford_keep.json`: castle interior, blue and yellow patrols with two bells, named enemy Harlan Vane
+- `03_the_stumpwood_shrine.json`: forest crossroads with outbuildings, split outdoor/indoor reserves, named enemy Sister Ysolde
+
+Each one prints on two pages with `Quest Book PDF`.
 
 ## Autosave And Undo
 
