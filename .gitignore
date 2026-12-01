@@ -44,3 +44,7 @@ images/
 # Reference rule/quest books (copyrighted, local only)
 OrcQuestWarpath-QuestBook.pdf
 OrcQuestWarpath-RuleBook.pdf
+
+# Official component list workbook (publisher material, local only;
+# read by scripts/extract_component_data.py)
+notes/*.xlsx
